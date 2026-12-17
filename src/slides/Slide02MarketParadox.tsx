@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useCountUp } from '../hooks/useCountUp';
 
 const COMPETITORS = [
   { name: 'MDH', note: 'Deep legacy trust across North Indian households; multi-generational pantry default.' },
@@ -13,6 +14,8 @@ const COMPETITORS = [
 export const Slide02MarketParadox: React.FC = () => {
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const activeCompetitor = COMPETITORS.find((c) => c.name === selectedBrand);
+  const triedPct = useCountUp(11.1, 1100, 350, 1);
+  const mainPct = useCountUp(4.4, 1100, 500, 1);
 
   return (
     <div className="w-[1280px] h-[720px] overflow-hidden relative bg-[#FAF6F0] text-[#1C1917] flex flex-col justify-between p-11 select-none">
@@ -51,14 +54,14 @@ export const Slide02MarketParadox: React.FC = () => {
 
             {/* 7 Established Competitors */}
             <div className="grid grid-cols-4 gap-2.5 mb-5">
-              {COMPETITORS.map((comp) => {
+              {COMPETITORS.map((comp, idx) => {
                 const isSelected = selectedBrand === comp.name;
                 return (
                   <button
                     key={comp.name}
                     type="button"
                     onClick={() => setSelectedBrand(isSelected ? null : comp.name)}
-                    className={`py-2.5 px-3 rounded-lg border text-center font-extrabold text-sm transition-colors cursor-pointer ${
+                    className={`py-2.5 px-3 rounded-lg border text-center font-extrabold text-sm transition-colors cursor-pointer anim-pop d${idx + 2} ${
                       isSelected
                         ? 'bg-[#9E1B1B] border-[#9E1B1B] text-white'
                         : 'bg-[#FAF6F0] border-[#E7E0D6] text-[#1C1917] hover:border-[#9E1B1B]/50'
@@ -71,7 +74,7 @@ export const Slide02MarketParadox: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedBrand(selectedBrand === 'regional' ? null : 'regional')}
-                className={`py-2.5 px-3 rounded-lg border text-center font-bold text-xs flex items-center justify-center transition-colors cursor-pointer ${
+                className={`py-2.5 px-3 rounded-lg border text-center font-bold text-xs flex items-center justify-center transition-colors cursor-pointer anim-pop d9 ${
                   selectedBrand === 'regional'
                     ? 'bg-[#9E1B1B] border-[#9E1B1B] text-white'
                     : 'bg-[#9E1B1B]/10 border-[#9E1B1B]/30 text-[#9E1B1B] hover:bg-[#9E1B1B]/20'
@@ -103,25 +106,25 @@ export const Slide02MarketParadox: React.FC = () => {
 
             {/* 4 Structural Barriers */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#9E1B1B]">
+              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#9E1B1B] anim-right d5">
                 <div className="text-xs font-bold text-[#1C1917]">Inherited Trust</div>
                 <p className="text-[12px] text-[#57534E] mt-0.5 leading-snug">
                   Established households already rely on trusted legacy brands.
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#E85D04]">
+              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#E85D04] anim-right d6">
                 <div className="text-xs font-bold text-[#1C1917]">Regional Palates</div>
                 <p className="text-[12px] text-[#57534E] mt-0.5 leading-snug">
                   Deeply rooted regional tastes and family preferences dictate buys.
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#EAB308]">
+              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#EAB308] anim-right d7">
                 <div className="text-xs font-bold text-[#1C1917]">Habitual, Not Experimental</div>
                 <p className="text-[12px] text-[#57534E] mt-0.5 leading-snug">
                   Masala is a repeat grocery habit, rarely an impulse switch.
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#1C1917]">
+              <div className="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#1C1917] anim-right d8">
                 <div className="text-xs font-bold text-[#1C1917]">Same Battleground</div>
                 <p className="text-[12px] text-[#57534E] mt-0.5 leading-snug">
                   Incumbents fight on familiarity, purity, taste, and distribution.
@@ -177,7 +180,7 @@ export const Slide02MarketParadox: React.FC = () => {
                     textAnchor="middle"
                     className="font-display font-extrabold text-[19px] fill-[#1C1917] tabular-nums"
                   >
-                    11.1%
+                    {triedPct}%
                   </text>
                 </svg>
                 <div className="mt-2 text-xs font-bold text-[#1C1917]">Tried Mantra Masala</div>
@@ -206,7 +209,7 @@ export const Slide02MarketParadox: React.FC = () => {
                     textAnchor="middle"
                     className="font-display font-extrabold text-[19px] fill-[#9E1B1B] tabular-nums"
                   >
-                    4.4%
+                    {mainPct}%
                   </text>
                 </svg>
                 <div className="mt-2 text-xs font-bold text-[#1C1917]">Main Household Brand</div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useCountUp } from '../hooks/useCountUp';
 
 const GATES = [
   { id: 1, label: 'GATE 01', name: 'RESEARCH', color: '#E85D04', rowIdx: 0 },
@@ -45,6 +46,10 @@ const RESEARCH_ROWS = [
 export const Slide10ValidationPlan: React.FC = () => {
   const [selectedGate, setSelectedGate] = useState<number | null>(null);
   const activeGateObj = GATES.find((g) => g.id === selectedGate);
+  const convVal = useCountUp(20, 900, 350, 0);
+  const cookVal = useCountUp(60, 900, 420, 0);
+  const rebuyVal = useCountUp(25, 900, 490, 0);
+  const repeatVal = useCountUp(20, 900, 560, 0);
 
   return (
     <div className="w-[1280px] h-[720px] overflow-hidden relative bg-[#FAF6F0] text-[#1C1917] flex flex-col justify-between p-11 select-none">
@@ -146,7 +151,7 @@ export const Slide10ValidationPlan: React.FC = () => {
                   selectedGate === 4 ? 'border-[#9E1B1B] ring-1 ring-[#9E1B1B]' : 'border-[#E7E0D6]'
                 }`}
               >
-                <div className="font-display text-2xl font-extrabold text-[#9E1B1B]">20%</div>
+                <div className="font-display text-2xl font-extrabold text-[#9E1B1B]">{convVal}%</div>
                 <div className="text-[11px] font-bold text-[#1C1917]">Min Paid-Stall Conversion</div>
               </div>
               <div
@@ -154,7 +159,7 @@ export const Slide10ValidationPlan: React.FC = () => {
                   selectedGate === 5 ? 'border-[#E85D04] ring-1 ring-[#E85D04]' : 'border-[#E7E0D6]'
                 }`}
               >
-                <div className="font-display text-2xl font-extrabold text-[#E85D04]">60%</div>
+                <div className="font-display text-2xl font-extrabold text-[#E85D04]">{cookVal}%</div>
                 <div className="text-[11px] font-bold text-[#1C1917]">Min First-Cook Rate</div>
               </div>
               <div
@@ -162,7 +167,7 @@ export const Slide10ValidationPlan: React.FC = () => {
                   selectedGate === 5 ? 'border-[#1C1917] ring-1 ring-[#1C1917]' : 'border-[#E7E0D6]'
                 }`}
               >
-                <div className="font-display text-2xl font-extrabold text-[#1C1917]">25%</div>
+                <div className="font-display text-2xl font-extrabold text-[#1C1917]">{rebuyVal}%</div>
                 <div className="text-[11px] font-bold text-[#1C1917]">Day-10 Repurchase Target</div>
               </div>
               <div
@@ -170,7 +175,7 @@ export const Slide10ValidationPlan: React.FC = () => {
                   selectedGate === 6 ? 'border-[#15803D] ring-1 ring-[#15803D]' : 'border-[#E7E0D6]'
                 }`}
               >
-                <div className="font-display text-2xl font-extrabold text-[#15803D]">≥20%</div>
+                <div className="font-display text-2xl font-extrabold text-[#15803D]">≥{repeatVal}%</div>
                 <div className="text-[11px] font-bold text-[#1C1917]">
                   30-Day Repeat Before Next Stage
                 </div>

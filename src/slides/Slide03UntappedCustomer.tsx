@@ -144,13 +144,14 @@ export const Slide03UntappedCustomer: React.FC = () => {
             <div className="grid grid-cols-3 gap-3">
               {JOURNEY_STEPS.map((step, idx) => {
                 const isSelected = activeStep === idx;
+                const delayClass = `d${idx + 3}`;
                 if (step.highlight) {
                   return (
                     <button
                       key={step.code}
                       type="button"
                       onClick={() => setActiveStep(idx)}
-                      className={`text-left bg-[#9E1B1B] text-white p-3.5 rounded-xl shadow-sm anim-pulse-border transition-transform cursor-pointer ${
+                      className={`text-left bg-[#9E1B1B] text-white p-3.5 rounded-xl shadow-sm anim-up ${delayClass} anim-pulse-border transition-transform cursor-pointer ${
                         isSelected ? 'ring-2 ring-[#F59E0B] ring-offset-2 ring-offset-[#FAF6F0]' : ''
                       }`}
                     >
@@ -167,7 +168,7 @@ export const Slide03UntappedCustomer: React.FC = () => {
                     key={step.code}
                     type="button"
                     onClick={() => setActiveStep(idx)}
-                    className={`text-left bg-white p-3.5 rounded-xl border transition-all cursor-pointer ${
+                    className={`text-left bg-white p-3.5 rounded-xl border transition-all cursor-pointer anim-up ${delayClass} ${
                       isSelected
                         ? 'border-[#E85D04] shadow-sm ring-1 ring-[#E85D04]'
                         : 'border-[#E7E0D6] hover:border-[#E85D04]/50'

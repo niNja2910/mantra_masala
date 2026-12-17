@@ -70,10 +70,10 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
           </div>
 
           <div className="divide-y divide-[#F0EAE1] text-xs flex-1 flex flex-col justify-around">
-            {SHIFT_ROWS.map((row) => (
+            {SHIFT_ROWS.map((row, idx) => (
               <div
                 key={row.dimension}
-                className="grid grid-cols-12 py-2.5 items-center gap-2 hover:bg-[#FAF6F0]/60 transition-colors rounded px-1"
+                className={`grid grid-cols-12 py-2.5 items-center gap-2 hover:bg-[#FAF6F0]/60 transition-colors rounded px-1 anim-right d${idx + 3}`}
               >
                 <div className="col-span-3 font-bold text-[#1C1917]">{row.dimension}</div>
                 <div className="col-span-4 text-[#57534E]">{row.existing}</div>
@@ -96,7 +96,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
               <span className="font-mono text-[10px] text-[#E85D04] font-bold">VALUE INNOVATION</span>
             </div>
             <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-2.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA]">
+              <div className="p-2.5 rounded-xl bg-[#FEF2F2] border border-[#FECACA] anim-pop d4">
                 <span className="font-mono text-[10px] font-bold text-[#9E1B1B] uppercase">
                   Eliminate
                 </span>
@@ -104,7 +104,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
                   Technical grinding jargon &amp; unnecessary complexity
                 </p>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#FFF7ED] border border-[#FED7AA]">
+              <div className="p-2.5 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] anim-pop d5">
                 <span className="font-mono text-[10px] font-bold text-[#E85D04] uppercase">
                   Reduce
                 </span>
@@ -112,7 +112,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
                   Choice overload &amp; oversized pack sizes
                 </p>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#FEFCE8] border border-[#FEF08A]">
+              <div className="p-2.5 rounded-xl bg-[#FEFCE8] border border-[#FEF08A] anim-pop d6">
                 <span className="font-mono text-[10px] font-bold text-[#A16207] uppercase">
                   Raise
                 </span>
@@ -120,7 +120,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
                   Dish clarity, convenience &amp; cooking confidence
                 </p>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#141210] text-white">
+              <div className="p-2.5 rounded-xl bg-[#141210] text-white anim-pop d7">
                 <span className="font-mono text-[10px] font-bold text-[#F59E0B] uppercase">
                   Create
                 </span>
@@ -154,6 +154,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
                 stroke="#D6D3D1"
                 strokeWidth="1.5"
                 strokeDasharray="4 3"
+                className="anim-draw-line"
               />
               <line
                 x1="260"
@@ -163,6 +164,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
                 stroke="#D6D3D1"
                 strokeWidth="1.5"
                 strokeDasharray="4 3"
+                className="anim-draw-line"
               />
 
               {/* Axis Labels */}

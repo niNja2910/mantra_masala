@@ -68,7 +68,7 @@ export const Slide11InvestmentThesis: React.FC = () => {
           {THESIS_POINTS.map((pt, idx) => (
             <div
               key={pt.num}
-              className={`p-3.5 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6] flex items-start gap-3.5 anim-up d${
+              className={`p-3.5 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6] flex items-start gap-3.5 anim-right d${
                 idx + 2
               }`}
             >
@@ -86,7 +86,7 @@ export const Slide11InvestmentThesis: React.FC = () => {
         </div>
 
         {/* Right: Compact Pilot Roadmap */}
-        <div className="col-span-5 bg-white rounded-2xl p-5 border border-[#E7E0D6] shadow-sm flex flex-col justify-between anim-up d7">
+        <div className="col-span-5 bg-white rounded-2xl p-5 border border-[#E7E0D6] shadow-sm flex flex-col justify-between anim-up d6">
           <div>
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">
@@ -97,8 +97,9 @@ export const Slide11InvestmentThesis: React.FC = () => {
               </span>
             </div>
 
-            <div className="space-y-3 border-l-2 border-[#E85D04] pl-4 ml-1">
-              <div>
+            <div className="relative pl-5 ml-1 space-y-3">
+              <div className="absolute left-0 top-1 bottom-1 w-0.5 bg-[#E85D04] anim-grow-y-down" />
+              <div className="anim-up d6">
                 <div className="font-mono text-[10px] font-bold text-[#E85D04] uppercase">
                   Pre-Launch
                 </div>
@@ -107,7 +108,7 @@ export const Slide11InvestmentThesis: React.FC = () => {
                   listings.
                 </p>
               </div>
-              <div>
+              <div className="anim-up d7">
                 <div className="font-mono text-[10px] font-bold text-[#9E1B1B] uppercase">
                   Months 1–2
                 </div>
@@ -116,7 +117,7 @@ export const Slide11InvestmentThesis: React.FC = () => {
                   activation.
                 </p>
               </div>
-              <div>
+              <div className="anim-up d8">
                 <div className="font-mono text-[10px] font-bold text-[#A16207] uppercase">
                   Months 3–6
                 </div>
@@ -125,7 +126,7 @@ export const Slide11InvestmentThesis: React.FC = () => {
                   campaign.
                 </p>
               </div>
-              <div>
+              <div className="anim-up d9">
                 <div className="font-mono text-[10px] font-bold text-[#15803D] uppercase">
                   Post-Pilot Gate
                 </div>

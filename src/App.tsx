@@ -5,6 +5,9 @@ import {
   LayoutGrid,
   Maximize2,
   Minimize2,
+  Pause,
+  Play,
+  RotateCcw,
   StickyNote,
 } from 'lucide-react';
 import { SLIDES } from './data/deckData';
@@ -32,9 +35,16 @@ const DEFAULT_TEAM_MEMBERS = [
 ];
 
 const TEAM_STORAGE_KEY = 'mantra_masala_team_members_v1';
+const AUTOPLAY_INTERVAL_MS = 8500;
+
+type TransitionDirection = 'next' | 'prev' | 'jump';
 
 export default function App() {
   const [currentSlide, setCurrentSlide] = useState<number>(1);
+  const [transitionDir, setTransitionDir] = useState<TransitionDirection>('jump');
+  const [replayKey, setReplayKey] = useState<number>(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(false);
+  const [autoProgress, setAutoProgress] = useState<number>(0);
   const [overviewOpen, setOverviewOpen] = useState<boolean>(false);
   const [notesOpen, setNotesOpen] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
@@ -68,16 +78,62 @@ export default function App() {
     });
   }, []);
 
+  const navigateToSlide = useCallback((target: number, forcedDir?: TransitionDirection) => {
+    setCurrentSlide((prev) => {
+      const clamped = Math.max(1, Math.min(SLIDES.length, target));
+      if (forcedDir) {
+        setTransitionDir(forcedDir);
+      } else if (clamped > prev) {
+        setTransitionDir('next');
+      } else if (clamped < prev) {
+        setTransitionDir('prev');
+      } else {
+        setTransitionDir('jump');
+      }
+      return clamped;
+    });
+    setAutoProgress(0);
+  }, []);
+
   const goNext = useCallback(() => {
-    setCurrentSlide((prev) => Math.min(SLIDES.length, prev + 1));
+    setCurrentSlide((prev) => {
+      if (prev >= SLIDES.length) return prev;
+      setTransitionDir('next');
+      return prev + 1;
+    });
+    setAutoProgress(0);
   }, []);
 
   const goPrev = useCallback(() => {
-    setCurrentSlide((prev) => Math.max(1, prev - 1));
+    setCurrentSlide((prev) => {
+      if (prev <= 1) return prev;
+      setTransitionDir('prev');
+      return prev - 1;
+    });
+    setAutoProgress(0);
   }, []);
 
+  const replayCurrentSlide = useCallback(() => {
+    setTransitionDir('jump');
+    setReplayKey((k) => k + 1);
+    setAutoProgress(0);
+  }, []);
+
+  const toggleAutoPlay = useCallback(() => {
+    setIsAutoPlaying((prev) => {
+      if (!prev && currentSlide === SLIDES.length) {
+        setTransitionDir('jump');
+        setCurrentSlide(1);
+      }
+      return !prev;
+    });
+    setAutoProgress(0);
+  }, [currentSlide]);
+
   const jumpToPouch = useCallback((pouchId: string) => {
+    setIsAutoPlaying(false);
     setHighlightedPouchId(pouchId);
+    setTransitionDir('next');
     setCurrentSlide(4);
   }, []);
 
@@ -92,6 +148,31 @@ export default function App() {
       // Ignore fullscreen denial in embedded sandboxes
     }
   }, []);
+
+  useEffect(() => {
+    if (!isAutoPlaying || overviewOpen) {
+      setAutoProgress(0);
+      return;
+    }
+
+    const start = performance.now();
+    const timer = window.setInterval(() => {
+      const elapsed = performance.now() - start;
+      const pct = Math.min(100, (elapsed / AUTOPLAY_INTERVAL_MS) * 100);
+      setAutoProgress(pct);
+
+      if (elapsed >= AUTOPLAY_INTERVAL_MS) {
+        if (currentSlide < SLIDES.length) {
+          goNext();
+        } else {
+          setIsAutoPlaying(false);
+          setAutoProgress(0);
+        }
+      }
+    }, 50);
+
+    return () => window.clearInterval(timer);
+  }, [isAutoPlaying, overviewOpen, currentSlide, goNext]);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -116,19 +197,29 @@ export default function App() {
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
         if (!overviewOpen) {
           e.preventDefault();
+          setIsAutoPlaying(false);
           goNext();
         }
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         if (!overviewOpen) {
           e.preventDefault();
+          setIsAutoPlaying(false);
           goPrev();
         }
       } else if (e.key === 'Home') {
         e.preventDefault();
-        setCurrentSlide(1);
+        setIsAutoPlaying(false);
+        navigateToSlide(1, 'jump');
       } else if (e.key === 'End') {
         e.preventDefault();
-        setCurrentSlide(SLIDES.length);
+        setIsAutoPlaying(false);
+        navigateToSlide(SLIDES.length, 'jump');
+      } else if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        toggleAutoPlay();
+      } else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        replayCurrentSlide();
       } else if (e.key.toLowerCase() === 'g') {
         e.preventDefault();
         setOverviewOpen((prev) => !prev);
@@ -145,7 +236,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrev, overviewOpen, toggleFullscreen]);
+  }, [goNext, goPrev, navigateToSlide, overviewOpen, replayCurrentSlide, toggleAutoPlay, toggleFullscreen]);
 
   const renderSlide = useCallback(
     (slideId: number) => {
@@ -186,7 +277,7 @@ export default function App() {
         case 12:
           return (
             <Slide12Closing
-              onJumpToSlide={(num) => setCurrentSlide(num)}
+              onJumpToSlide={(num) => navigateToSlide(num, 'jump')}
               onOpenOverview={() => setOverviewOpen(true)}
             />
           );
@@ -194,11 +285,17 @@ export default function App() {
           return null;
       }
     },
-    [teamMembers, handleUpdateTeamMember, jumpToPouch, highlightedPouchId],
+    [teamMembers, handleUpdateTeamMember, jumpToPouch, highlightedPouchId, navigateToSlide],
   );
 
   const activeSlideMeta = SLIDES[currentSlide - 1];
   const progressPct = (currentSlide / SLIDES.length) * 100;
+  const transitionClass =
+    transitionDir === 'next'
+      ? 'slide-enter-next'
+      : transitionDir === 'prev'
+        ? 'slide-enter-prev'
+        : 'slide-enter-jump';
 
   return (
     <div
@@ -210,8 +307,14 @@ export default function App() {
       onTouchEnd={(e) => {
         if (touchStartX.current === null) return;
         const deltaX = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-        if (deltaX < -48) goNext();
-        if (deltaX > 48) goPrev();
+        if (deltaX < -48) {
+          setIsAutoPlaying(false);
+          goNext();
+        }
+        if (deltaX > 48) {
+          setIsAutoPlaying(false);
+          goPrev();
+        }
         touchStartX.current = null;
       }}
     >
@@ -220,17 +323,23 @@ export default function App() {
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
-          onClick={() => setCurrentSlide(1)}
+          onClick={() => {
+            setIsAutoPlaying(false);
+            navigateToSlide(1, 'jump');
+          }}
           className="font-display text-sm font-extrabold tracking-tight text-white hover:text-[#F59E0B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           Mantra Masala
         </button>
 
-        {/* Zone 2: Clean Slide Navigation */}
+        {/* Zone 2: Clean Slide Navigation & Playback */}
         <nav className="flex items-center gap-2 min-w-0">
           <button
             type="button"
-            onClick={goPrev}
+            onClick={() => {
+              setIsAutoPlaying(false);
+              goPrev();
+            }}
             disabled={currentSlide === 1}
             aria-label="Previous slide"
             className="p-1.5 rounded-md border border-white/10 text-white/80 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
@@ -241,7 +350,10 @@ export default function App() {
           <select
             aria-label="Select slide"
             value={currentSlide}
-            onChange={(e) => setCurrentSlide(Number(e.target.value))}
+            onChange={(e) => {
+              setIsAutoPlaying(false);
+              navigateToSlide(Number(e.target.value));
+            }}
             className="bg-[#1C1917] border border-white/15 rounded-md px-2.5 py-1 text-xs font-mono text-[#FAF6F0] outline-none focus:border-[#F59E0B] max-w-[260px] truncate cursor-pointer"
           >
             {SLIDES.map((s) => (
@@ -253,12 +365,39 @@ export default function App() {
 
           <button
             type="button"
-            onClick={goNext}
+            onClick={() => {
+              setIsAutoPlaying(false);
+              goNext();
+            }}
             disabled={currentSlide === SLIDES.length}
             aria-label="Next slide"
             className="p-1.5 rounded-md border border-white/10 text-white/80 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
           >
             <ChevronRight className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleAutoPlay}
+            title={isAutoPlaying ? 'Pause Presentation (P)' : 'Auto-Play Presentation (P)'}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+              isAutoPlaying
+                ? 'bg-[#9E1B1B] border-[#E85D04] text-white font-bold'
+                : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
+            }`}
+          >
+            {isAutoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline">{isAutoPlaying ? 'Pause' : 'Play'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={replayCurrentSlide}
+            title="Replay Slide Animations (R)"
+            aria-label="Replay slide animations"
+            className="p-1.5 rounded-md border border-white/10 bg-white/5 text-white/80 hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </nav>
 
@@ -304,18 +443,29 @@ export default function App() {
         </div>
       </header>
 
-      {/* Progress Line */}
-      <div className="w-full h-0.5 bg-white/10 shrink-0">
+      {/* Progress Line (plus active auto-play timer sweep) */}
+      <div className="relative w-full h-0.5 bg-white/10 shrink-0 overflow-hidden">
         <div
           className="h-full bg-gradient-to-r from-[#9E1B1B] via-[#E85D04] to-[#F59E0B] transition-all duration-300"
           style={{ width: `${progressPct}%` }}
         />
+        {isAutoPlaying && (
+          <div
+            className="absolute top-0 left-0 h-full bg-white/75 transition-[width] duration-75"
+            style={{ width: `${autoProgress}%` }}
+          />
+        )}
       </div>
 
       {/* Main Slide Stage */}
       <div className="flex-1 min-h-0 flex flex-col">
         <div className="flex-1 min-h-0 p-2 sm:p-4 lg:p-5 flex items-center justify-center">
-          <SlideScaler key={currentSlide}>{renderSlide(currentSlide)}</SlideScaler>
+          <div
+            key={`${currentSlide}-${replayKey}`}
+            className={`w-full h-full flex items-center justify-center ${transitionClass}`}
+          >
+            <SlideScaler>{renderSlide(currentSlide)}</SlideScaler>
+          </div>
         </div>
 
         {/* Optional Presenter Notes Drawer */}
@@ -335,7 +485,10 @@ export default function App() {
                   <button
                     key={s.id}
                     type="button"
-                    onClick={() => setCurrentSlide(s.id)}
+                    onClick={() => {
+                      setIsAutoPlaying(false);
+                      navigateToSlide(s.id);
+                    }}
                     className={`w-6 h-6 rounded font-mono text-[10px] font-bold tabular-nums transition-colors cursor-pointer ${
                       s.id === currentSlide
                         ? 'bg-[#E85D04] text-white'
@@ -356,7 +509,10 @@ export default function App() {
         <SlideOverviewGrid
           currentSlide={currentSlide}
           renderSlide={renderSlide}
-          onSelectSlide={(id) => setCurrentSlide(id)}
+          onSelectSlide={(id) => {
+            setIsAutoPlaying(false);
+            navigateToSlide(id, 'jump');
+          }}
           onClose={() => setOverviewOpen(false)}
         />
       )}

@@ -76,14 +76,15 @@ export const Slide08DistributionFlywheel: React.FC = () => {
             </text>
 
             {/* 8 Nodes around circle */}
-            {NODE_POSITIONS.map((node) => {
+            {NODE_POSITIONS.map((node, idx) => {
               const step = FLYWHEEL_STEPS.find((s) => s.id === node.id)!;
               const isSelected = selectedStepId === node.id;
               return (
                 <g
                   key={node.id}
                   onClick={() => setSelectedStepId(isSelected ? null : node.id)}
-                  className="cursor-pointer"
+                  className={`cursor-pointer anim-pop d${idx + 3}`}
+                  style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
                 >
                   <rect
                     x={node.x}

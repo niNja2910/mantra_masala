@@ -74,7 +74,7 @@ export const Slide01Opening: React.FC<Slide01OpeningProps> = ({
         <h1 className="font-display text-[68px] leading-[0.95] font-extrabold tracking-tight text-white drop-shadow-2xl anim-up d2">
           MANTRA MASALA
         </h1>
-        <div className="mt-2 font-display text-[32px] font-extrabold tracking-[0.06em] text-transparent bg-clip-text bg-gradient-to-r from-[#F59E0B] via-[#E85D04] to-[#EF4444] anim-up d2">
+        <div className="mt-2 font-display text-[32px] font-extrabold tracking-[0.06em] text-transparent bg-clip-text bg-gradient-to-r from-[#F59E0B] via-[#E85D04] to-[#EF4444] anim-shimmer-text">
           SELLING THE UNSELLABLE.
         </div>
 
@@ -93,13 +93,13 @@ export const Slide01Opening: React.FC<Slide01OpeningProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/95 via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              {POUCHES.map((pouch) => (
+              {POUCHES.map((pouch, idx) => (
                 <button
                   key={pouch.id}
                   type="button"
                   onClick={() => onJumpToPouch(pouch.id)}
                   title={`Inspect ${pouch.fullName} recipe`}
-                  className={`px-2.5 py-1 rounded font-mono text-[11px] font-bold transition-transform hover:-translate-y-0.5 cursor-pointer ${pillStyles[pouch.id]}`}
+                  className={`px-2.5 py-1 rounded font-mono text-[11px] font-bold transition-transform hover:-translate-y-0.5 cursor-pointer anim-pop d${idx + 5} ${pillStyles[pouch.id]}`}
                 >
                   {pouch.fullName}
                 </button>

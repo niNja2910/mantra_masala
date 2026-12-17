@@ -22,11 +22,57 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Slide Animations faithful to Stitch exports */
+/* Slide-to-Slide Deck Transitions */
+@keyframes deckSlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(48px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes deckSlidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-48px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes deckSlideFade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.slide-enter-next {
+  animation: deckSlideNext 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-enter-prev {
+  animation: deckSlidePrev 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-enter-jump {
+  animation: deckSlideFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Element Entrance Animations */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -34,14 +80,40 @@
   }
 }
 
+@keyframes fadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes fadeUpScale {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(18px) scale(0.95);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -82,13 +154,22 @@
   }
 }
 
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 520;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes pulseBorder {
   0%,
   100% {
     box-shadow: 0 0 0 0 rgba(158, 27, 27, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(158, 27, 27, 0);
+    box-shadow: 0 0 0 8px rgba(158, 27, 27, 0);
   }
 }
 
@@ -98,8 +179,8 @@
     opacity: 0.9;
   }
   50% {
-    transform: scale(1.12);
-    opacity: 0.4;
+    transform: scale(1.16);
+    opacity: 0.35;
   }
   100% {
     transform: scale(0.95);
@@ -125,41 +206,55 @@
   }
 }
 
+@keyframes growHeight {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes textShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .anim-up {
   animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.anim-up-scale {
-  animation: fadeUpScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+.anim-right {
+  animation: fadeRight 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.d1 {
-  animation-delay: 0.04s;
+.anim-up-scale {
+  animation: fadeUpScale 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.d2 {
-  animation-delay: 0.08s;
+
+.anim-pop {
+  animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.d3 {
-  animation-delay: 0.12s;
-}
-.d4 {
-  animation-delay: 0.16s;
-}
-.d5 {
-  animation-delay: 0.2s;
-}
-.d6 {
-  animation-delay: 0.26s;
-}
-.d7 {
-  animation-delay: 0.34s;
-}
-.d8 {
-  animation-delay: 0.42s;
-}
-.d9 {
-  animation-delay: 0.52s;
-}
+
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.12s; }
+.d3 { animation-delay: 0.19s; }
+.d4 { animation-delay: 0.26s; }
+.d5 { animation-delay: 0.33s; }
+.d6 { animation-delay: 0.40s; }
+.d7 { animation-delay: 0.47s; }
+.d8 { animation-delay: 0.54s; }
+.d9 { animation-delay: 0.62s; }
+.d10 { animation-delay: 0.70s; }
+.d11 { animation-delay: 0.78s; }
+.d12 { animation-delay: 0.86s; }
 
 .anim-kb {
   animation: kenBurns 18s ease-in-out infinite alternate;
@@ -169,12 +264,22 @@
   animation: floatSlow 5.5s ease-in-out infinite;
 }
 
+.anim-shimmer-text {
+  background-size: 200% 200%;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both, textShimmer 5s ease-in-out infinite;
+}
+
 .anim-ring-1 {
   animation: drawRing1 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
 
 .anim-ring-2 {
   animation: drawRing2 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+.anim-draw-line {
+  stroke-dasharray: 520;
+  animation: drawLine 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 }
 
 .anim-pulse-border {
@@ -196,6 +301,16 @@
   animation: growWidth 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
 }
 
+.anim-grow-y {
+  transform-origin: center bottom;
+  animation: growHeight 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+.anim-grow-y-down {
+  transform-origin: center top;
+  animation: growHeight 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
 .pouch-3d {
   box-shadow:
     inset 0 2px 6px rgba(255, 255, 255, 0.28),
@@ -214,16 +329,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .slide-enter-next,
+  .slide-enter-prev,
+  .slide-enter-jump,
   .anim-up,
+  .anim-right,
   .anim-up-scale,
+  .anim-pop,
   .anim-kb,
   .anim-float,
+  .anim-shimmer-text,
   .anim-ring-1,
   .anim-ring-2,
+  .anim-draw-line,
   .anim-pulse-border,
   .anim-radar-pulse,
   .anim-spin-slow,
-  .anim-grow-x {
+  .anim-grow-x,
+  .anim-grow-y,
+  .anim-grow-y-down {
     animation: none !important;
   }
 }

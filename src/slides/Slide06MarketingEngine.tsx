@@ -99,7 +99,7 @@ export const Slide06MarketingEngine: React.FC = () => {
         </div>
         <div className="grid grid-cols-5 gap-3">
           <div
-            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#F59E0B] transition-all ${stageHighlight(0)}`}
+            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#F59E0B] transition-all anim-up d5 ${stageHighlight(0)}`}
           >
             <div className="font-mono text-[10px] font-bold text-[#A16207]">1 · DISCOVERY</div>
             <div className="text-xs font-extrabold text-[#1C1917] mt-1">10 PM Search</div>
@@ -108,7 +108,7 @@ export const Slide06MarketingEngine: React.FC = () => {
             </p>
           </div>
           <div
-            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#E85D04] transition-all ${stageHighlight(1)}`}
+            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#E85D04] transition-all anim-up d6 ${stageHighlight(1)}`}
           >
             <div className="font-mono text-[10px] font-bold text-[#E85D04]">2 · CONSIDERATION</div>
             <div className="text-xs font-extrabold text-[#1C1917] mt-1">Basket Pairing</div>
@@ -117,7 +117,7 @@ export const Slide06MarketingEngine: React.FC = () => {
             </p>
           </div>
           <div
-            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#DC2626] transition-all ${stageHighlight(2)}`}
+            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#DC2626] transition-all anim-up d7 ${stageHighlight(2)}`}
           >
             <div className="font-mono text-[10px] font-bold text-[#DC2626]">3 · FIRST PURCHASE</div>
             <div className="text-xs font-extrabold text-[#1C1917] mt-1">₹49 Trial Add-On</div>
@@ -126,7 +126,7 @@ export const Slide06MarketingEngine: React.FC = () => {
             </p>
           </div>
           <div
-            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#9E1B1B] transition-all ${stageHighlight(3)}`}
+            className={`p-3 rounded-xl bg-[#FAF6F0] border-t-4 border-[#9E1B1B] transition-all anim-up d8 ${stageHighlight(3)}`}
           >
             <div className="font-mono text-[10px] font-bold text-[#9E1B1B]">4 · FIRST COOK</div>
             <div className="text-xs font-extrabold text-[#1C1917] mt-1">QR Recipe &amp; Share</div>
@@ -135,7 +135,7 @@ export const Slide06MarketingEngine: React.FC = () => {
             </p>
           </div>
           <div
-            className={`p-3 rounded-xl bg-[#141210] text-white border-t-4 border-[#F59E0B] transition-all ${stageHighlight(4)}`}
+            className={`p-3 rounded-xl bg-[#141210] text-white border-t-4 border-[#F59E0B] transition-all anim-up d9 ${stageHighlight(4)}`}
           >
             <div className="font-mono text-[10px] font-bold text-[#F59E0B]">5 · REPEAT PURCHASE</div>
             <div className="text-xs font-extrabold mt-1">₹199 Flat Box</div>

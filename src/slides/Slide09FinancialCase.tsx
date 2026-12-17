@@ -283,6 +283,7 @@ export const Slide09FinancialCase: React.FC = () => {
                 stroke="#9E1B1B"
                 strokeWidth="1.5"
                 strokeDasharray="4 3"
+                className="anim-draw-line"
               />
               <text
                 x="358"
@@ -301,7 +302,7 @@ export const Slide09FinancialCase: React.FC = () => {
                 rx="4"
                 fill="#E85D04"
                 opacity="0.8"
-                className="anim-grow-x"
+                className="anim-grow-y"
               />
               <text
                 x="90"
@@ -319,7 +320,7 @@ export const Slide09FinancialCase: React.FC = () => {
                 height="51"
                 rx="4"
                 fill="#15803D"
-                className="anim-grow-x"
+                className="anim-grow-y"
               />
               <text
                 x="250"
