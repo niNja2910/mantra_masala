@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>Slide 09 — The Financial Case</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #FFFDF9; color: #1C1917; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes fadeUp { from { transform: translateY(10px); } to { transform: translateY(0); } }
+    @keyframes growWidth { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    header { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    main > div:nth-child(1) { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+    main > div:nth-child(2) { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+    main > div:nth-child(3) { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+    main > div:nth-child(4) { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+    main .rounded-full > div, main .h-2\.5, svg rect { transform-origin: left center; animation: growWidth 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+  </style>
+</head>
+<body class="w-[1280px] h-[720px] overflow-hidden relative bg-[#FFFDF9] flex flex-col justify-between p-10 select-none">
+  <!-- Header -->
+  <header class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-2.5 mb-1">
+        <span class="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">09 · The Financial Case</span>
+        <span class="px-2.5 py-0.5 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#9E1B1B] font-mono text-[10px] font-bold uppercase">Modelled Pilot Assumptions · Not Actuals</span>
+      </div>
+      <h1 class="font-display text-[34px] leading-[1.08] font-extrabold text-[#1C1917] tracking-tight">
+        An Affordable Trial. <span class="text-[#9E1B1B]">A Measurable Business.</span>
+      </h1>
+    </div>
+    <div class="text-right font-mono text-xs text-[#78716C]">MANTRA MASALA</div>
+  </header>
+
+  <!-- Main 4-Card Financial Grid -->
+  <main class="grid grid-cols-12 gap-4 my-auto">
+    <!-- 1. Unit Economics (5 cols) -->
+    <div class="col-span-5 bg-white rounded-2xl p-4 border border-[#E7E0D6] shadow-sm">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">Unit Economics</h2>
+        <span class="font-mono text-[10px] text-[#78716C]">PER PACK</span>
+      </div>
+      <table class="w-full text-[11.5px]">
+        <thead>
+          <tr class="border-b border-[#E7E0D6] text-[#78716C] font-mono text-[10px]">
+            <th class="text-left py-1.5">Metric</th>
+            <th class="text-right py-1.5">₹49 Trial</th>
+            <th class="text-right py-1.5">₹199 Box</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#F0EAE1]">
+          <tr><td class="py-1.5 font-medium">Selling Price</td><td class="text-right font-mono">₹49.00</td><td class="text-right font-mono">₹199.00</td></tr>
+          <tr><td class="py-1.5 font-medium">Net Rev (after 5% GST)</td><td class="text-right font-mono font-bold">₹46.70</td><td class="text-right font-mono font-bold">₹189.50</td></tr>
+          <tr><td class="py-1.5 text-[#57534E]">Platform Fee</td><td class="text-right font-mono text-[#57534E]">₹14.70</td><td class="text-right font-mono text-[#57534E]">₹59.70</td></tr>
+          <tr><td class="py-1.5 text-[#57534E]">Spice Blend Cost</td><td class="text-right font-mono text-[#57534E]">₹8.40</td><td class="text-right font-mono text-[#57534E]">₹42.00</td></tr>
+          <tr><td class="py-1.5 text-[#57534E]">Pouches, Box &amp; Filling</td><td class="text-right font-mono text-[#57534E]">₹8.00</td><td class="text-right font-mono text-[#57534E]">₹32.50</td></tr>
+          <tr class="bg-[#FEF2F2] font-extrabold text-[#9E1B1B]">
+            <td class="py-2 pl-1.5 rounded-l">Contribution (pre-mktg)</td>
+            <td class="text-right font-mono">₹15.60</td>
+            <td class="text-right font-mono pr-1.5 rounded-r">₹55.30</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2. 6-Month Pilot Budget (3 cols) -->
+    <div class="col-span-3 bg-white rounded-2xl p-4 border border-[#E7E0D6] shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">6-Mo Pilot Budget</h2>
+          <span class="font-mono text-[10px] text-[#E85D04] font-bold">₹35L</span>
+        </div>
+        <div class="space-y-1.5 text-[11px]">
+          <div class="flex justify-between"><span>Quick-Comm Ads</span><span class="font-mono font-bold">₹15L</span></div>
+          <div class="w-full h-1.5 bg-[#F0EAE1] rounded-full"><div class="h-full bg-[#9E1B1B] rounded-full" style="width:43%"></div></div>
+          <div class="flex justify-between"><span>Creators &amp; Content</span><span class="font-mono font-bold">₹8L</span></div>
+          <div class="w-full h-1.5 bg-[#F0EAE1] rounded-full"><div class="h-full bg-[#E85D04] rounded-full" style="width:23%"></div></div>
+          <div class="flex justify-between"><span>Packaging &amp; Plates</span><span class="font-mono font-bold">₹5L</span></div>
+          <div class="flex justify-between"><span>Campus &amp; Canteens</span><span class="font-mono font-bold">₹4L</span></div>
+          <div class="flex justify-between"><span>Listing Fees</span><span class="font-mono font-bold">₹2L</span></div>
+          <div class="flex justify-between"><span>Primary Research</span><span class="font-mono font-bold">₹1L</span></div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-[#E7E0D6] flex items-center justify-between">
+        <span class="text-xs font-extrabold text-[#1C1917]">TOTAL</span>
+        <span class="font-mono text-sm font-extrabold text-[#9E1B1B]">₹35 Lakh*</span>
+      </div>
+      <div class="text-[9.5px] text-[#78716C]">*Excludes celebrity endorsement fees</div>
+    </div>
+
+    <!-- 3. Customer Value vs ₹50 CAC (4 cols) -->
+    <div class="col-span-4 bg-white rounded-2xl p-4 border border-[#E7E0D6] shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">1-Yr Value vs. ₹50 CAC</h2>
+          <span class="font-mono text-[10px] text-[#78716C]">LTV / CAC</span>
+        </div>
+        <table class="w-full text-[11px]">
+          <thead>
+            <tr class="border-b border-[#E7E0D6] text-[#78716C] font-mono text-[9.5px]">
+              <th class="text-left py-1">Case</th>
+              <th class="text-right py-1">Repeat</th>
+              <th class="text-right py-1">Boxes</th>
+              <th class="text-right py-1">Value</th>
+              <th class="text-right py-1">Ratio</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#F0EAE1]">
+            <tr><td class="py-1.5 font-semibold">Low</td><td class="text-right font-mono">15%</td><td class="text-right font-mono">3</td><td class="text-right font-mono">₹40</td><td class="text-right font-mono text-[#9E1B1B] font-bold">0.8x</td></tr>
+            <tr class="bg-[#FFF7ED]"><td class="py-1.5 font-extrabold text-[#E85D04]">Base</td><td class="text-right font-mono font-bold">30%</td><td class="text-right font-mono font-bold">4</td><td class="text-right font-mono font-bold">₹82</td><td class="text-right font-mono font-extrabold text-[#E85D04]">1.6x</td></tr>
+            <tr><td class="py-1.5 font-semibold">High</td><td class="text-right font-mono">40%</td><td class="text-right font-mono">6</td><td class="text-right font-mono">₹148</td><td class="text-right font-mono text-[#15803D] font-bold">3.0x</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Mini Visual Bar Comparison -->
+      <div class="mt-2 pt-2 border-t border-[#E7E0D6]">
+        <div class="text-[10px] font-mono text-[#78716C] mb-1.5">VALUE VS ₹50 ACQUISITION COST</div>
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 text-[10px]"><span class="w-8 font-mono">CAC</span><div class="h-2.5 bg-[#1C1917] rounded" style="width: 34%"></div><span class="font-mono">₹50</span></div>
+          <div class="flex items-center gap-2 text-[10px]"><span class="w-8 font-mono">Base</span><div class="h-2.5 bg-[#E85D04] rounded" style="width: 55%"></div><span class="font-mono font-bold">₹82</span></div>
+          <div class="flex items-center gap-2 text-[10px]"><span class="w-8 font-mono">High</span><div class="h-2.5 bg-[#15803D] rounded" style="width: 95%"></div><span class="font-mono font-bold">₹148</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Pilot Outcomes & Break-Even Chart (12 cols) -->
+    <div class="col-span-12 bg-[#FAF6F0] rounded-2xl p-4 border border-[#E7E0D6] grid grid-cols-12 gap-5 items-center">
+      <div class="col-span-7">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">6-Month Pilot Outcomes vs. ₹35L Budget</h2>
+          <span class="px-2 py-0.5 rounded bg-[#141210] text-[#F59E0B] font-mono text-[10px] font-bold">BREAK-EVEN: ~43,000 CUSTOMERS</span>
+        </div>
+        <table class="w-full text-xs bg-white rounded-xl overflow-hidden border border-[#E7E0D6]">
+          <thead>
+            <tr class="bg-[#1C1917] text-white font-mono text-[10px]">
+              <th class="text-left py-2 px-3">Pilot Scenario</th>
+              <th class="text-right py-2 px-3">Customers</th>
+              <th class="text-right py-2 px-3">Rev (after GST)</th>
+              <th class="text-right py-2 px-3">Contribution</th>
+              <th class="text-right py-2 px-3">vs ₹35L Budget</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#F0EAE1]">
+            <tr>
+              <td class="py-2 px-3 font-semibold">Advertising Only</td>
+              <td class="text-right px-3 font-mono">30,000</td>
+              <td class="text-right px-3 font-mono">₹82 lakh</td>
+              <td class="text-right px-3 font-mono">₹25 lakh</td>
+              <td class="text-right px-3 font-mono font-bold text-[#9E1B1B]">₹10 lakh short</td>
+            </tr>
+            <tr class="bg-[#F0FDF4]">
+              <td class="py-2 px-3 font-extrabold text-[#15803D]">With Canteen &amp; Earned Reach</td>
+              <td class="text-right px-3 font-mono font-bold">50,000</td>
+              <td class="text-right px-3 font-mono font-bold">₹137 lakh</td>
+              <td class="text-right px-3 font-mono font-bold">₹41 lakh</td>
+              <td class="text-right px-3 font-mono font-extrabold text-[#15803D]">₹6 lakh ahead</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Break-Even SVG Chart -->
+      <div class="col-span-5 bg-white rounded-xl p-3 border border-[#E7E0D6]">
+        <div class="font-mono text-[10px] font-bold text-[#78716C] mb-1">CONTRIBUTION VS. ₹35L BUDGET BREAK-EVEN</div>
+        <svg viewBox="0 0 380 95" class="w-full h-[85px]">
+          <!-- Budget line at ₹35L -->
+          <line x1="20" y1="30" x2="360" y2="30" stroke="#9E1B1B" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="358" y="25" text-anchor="end" class="font-mono text-[9px] font-bold fill-[#9E1B1B]">₹35L Budget (~43k cust)</text>
+          <!-- Ads Only Bar (₹25L) -->
+          <rect x="35" y="45" width="110" height="24" rx="4" fill="#E85D04" opacity="0.8" />
+          <text x="90" y="61" text-anchor="middle" class="font-mono text-[10px] font-bold fill-white">Ads: ₹25L</text>
+          <!-- Canteen + Earned Bar (₹41L) -->
+          <rect x="175" y="18" width="150" height="51" rx="4" fill="#15803D" />
+          <text x="250" y="48" text-anchor="middle" class="font-mono text-[10px] font-bold fill-white">Canteen+Earned: ₹41L</text>
+          <!-- Baseline -->
+          <line x1="20" y1="74" x2="360" y2="74" stroke="#D6D3D1" stroke-width="1" />
+          <text x="90" y="88" text-anchor="middle" class="font-mono text-[9px] fill-[#57534E]">30,000 Cust</text>
+          <text x="250" y="88" text-anchor="middle" class="font-mono text-[9px] fill-[#15803D] font-bold">50,000 Cust</text>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- Caveats Footer -->
+  <footer class="bg-[#141210] text-[#FAF6F0]/85 rounded-xl px-4 py-2.5 flex items-center justify-between text-[10.5px]">
+    <span>
+      <strong class="text-[#F59E0B]">CAVEATS:</strong> Modelled assumptions &amp; pilot hypothesis — not actual sales or validated performance. 1-yr customer value is before repeat marketing &amp; fixed overheads; base-case LTV/CAC is 1.6x.
+    </span>
+    <span class="font-mono font-bold text-white ml-4">09 / 12</span>
+  </footer>
+</body>
+</html>

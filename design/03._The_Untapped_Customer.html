@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1.0">
+  <title>Slide 03 — The Untapped Customer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #FFFDF9; color: #1C1917; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes fadeUp { from { transform: translateY(10px); } to { transform: translateY(0); } }
+    @keyframes pulseBorder { 0%, 100% { box-shadow: 0 0 0 0 rgba(158,27,27,0.35); } 50% { box-shadow: 0 0 0 6px rgba(158,27,27,0); } }
+    header { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    main > div:nth-child(1) { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+    main > div:nth-child(2) { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
+    main .grid-cols-3 > div:nth-child(1) { animation: fadeUp 0.5s ease-out 0.25s both; }
+    main .grid-cols-3 > div:nth-child(2) { animation: fadeUp 0.5s ease-out 0.33s both; }
+    main .grid-cols-3 > div:nth-child(3) { animation: fadeUp 0.5s ease-out 0.41s both; }
+    main .grid-cols-3 > div:nth-child(4) { animation: fadeUp 0.5s ease-out 0.49s both; }
+    main .grid-cols-3 > div:nth-child(5) { animation: fadeUp 0.5s ease-out 0.57s both; }
+    main .grid-cols-3 > div:nth-child(6) { animation: fadeUp 0.5s ease-out 0.65s both, pulseBorder 2.8s ease-in-out 1.2s infinite; }
+  </style>
+</head>
+<body class="w-[1280px] h-[720px] overflow-hidden relative bg-[#FFFDF9] flex flex-col justify-between p-11 select-none">
+  <!-- Header -->
+  <header class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="px-2.5 py-0.5 rounded bg-[#E85D04] text-white font-mono text-[11px] font-bold uppercase tracking-wider">03 · The Untapped Customer</span>
+        <span class="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">First-Time Independent Cook</span>
+      </div>
+      <h1 class="font-display text-[36px] leading-[1.08] font-extrabold text-[#1C1917] tracking-tight">
+        Meet India&#39;s <span class="text-[#E85D04]">Forgotten</span> Food Consumer.
+      </h1>
+    </div>
+    <div class="text-right font-mono text-xs text-[#78716C]">MANTRA MASALA</div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="grid grid-cols-12 gap-7 my-auto">
+    <!-- Left: Persona Photo & Demographics -->
+    <div class="col-span-5 flex flex-col gap-4">
+      <div class="relative rounded-2xl overflow-hidden h-[290px] border border-[#E7E0D6] shadow-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBeAcqhtswnd5QZ6CLnzKs3lBoWueXZlX7k18gNQH4T61ByOQeUVRcUn5m7_9O2MetLHX311Y1fsuMkXloGJc1hDtEKptHyz5bW2yNqYp69wBGITjzLMTcAPN5fGe6LrR7FRSYYpjIY32mcZ6aAth5yzuaNVrmimOFw6OopjFc_ua9pyS2y4L2axTDy2egd9vAR4U_ZhZh5JyeEJ14x_DRb8K0aK1HacOKqUNF3ToD2vqQ2Byhb_j_4rbKcbmbrLHI" alt="23-year-old first-job professional in Gurugram kitchen" class="w-full h-full object-cover" data-stitch-original-src="3e927d78cfb8db6e===../images/persona_gurugram_cook.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141210]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 text-white">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[#F59E0B] font-bold">Core Persona</div>
+          <div class="text-lg font-extrabold leading-tight mt-0.5">23-Year-Old First-Job Professional · Gurugram</div>
+        </div>
+      </div>
+
+      <!-- Segment Profile Grid -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+          <div class="font-mono text-[10px] text-[#9E1B1B] font-bold uppercase">Age &amp; Geography</div>
+          <div class="text-xs font-bold text-[#1C1917] mt-0.5">18–30 yrs · Tier 1 &amp; Tier 2</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+          <div class="font-mono text-[10px] text-[#9E1B1B] font-bold uppercase">Living Setup</div>
+          <div class="text-xs font-bold text-[#1C1917] mt-0.5">Hostels, PGs, Shared Flats</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+          <div class="font-mono text-[10px] text-[#9E1B1B] font-bold uppercase">Staple Basket</div>
+          <div class="text-xs font-bold text-[#1C1917] mt-0.5">Eggs, Noodles, Dal, Paneer</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+          <div class="font-mono text-[10px] text-[#9E1B1B] font-bold uppercase">Category Gap</div>
+          <div class="text-xs font-bold text-[#1C1917] mt-0.5">Low Spice Confidence</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Late-Night Journey & Opportunity -->
+    <div class="col-span-7 flex flex-col justify-between gap-4">
+      <div class="bg-[#FAF6F0] rounded-2xl p-6 border border-[#E7E0D6] flex-1 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#1C1917]">A Tuesday Night at 10:00 PM</h2>
+          <span class="font-mono text-[11px] text-[#E85D04] font-bold">CUSTOMER JOURNEY</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-white p-3.5 rounded-xl border border-[#E7E0D6]">
+            <div class="font-mono text-[11px] font-bold text-[#E85D04] mb-1">01 · ARRIVES LATE</div>
+            <div class="text-xs font-bold text-[#1C1917]">Tired after work</div>
+            <p class="text-[11px] text-[#57534E] mt-1">Wants a decent dinner fast without ordering pricey delivery again.</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-[#E7E0D6]">
+            <div class="font-mono text-[11px] font-bold text-[#E85D04] mb-1">02 · FRIDGE CHECK</div>
+            <div class="text-xs font-bold text-[#1C1917]">Eggs &amp; paneer ready</div>
+            <p class="text-[11px] text-[#57534E] mt-1">Already buys basic fresh ingredients regularly.</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-[#E7E0D6]">
+            <div class="font-mono text-[11px] font-bold text-[#E85D04] mb-1">03 · OPENS Q-COMM</div>
+            <div class="text-xs font-bold text-[#1C1917]">10-minute delivery</div>
+            <p class="text-[11px] text-[#57534E] mt-1">Searches for dinner staples, not spice brands.</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-[#E7E0D6]">
+            <div class="font-mono text-[11px] font-bold text-[#9E1B1B] mb-1">04 · THE FRICTION</div>
+            <div class="text-xs font-bold text-[#1C1917]">Spice confusion</div>
+            <p class="text-[11px] text-[#57534E] mt-1">Doesn&#39;t know which masala to buy or how much to add.</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-[#E7E0D6]">
+            <div class="font-mono text-[11px] font-bold text-[#9E1B1B] mb-1">05 · SOCIAL STAKES</div>
+            <div class="text-xs font-bold text-[#1C1917]">Impress flatmates</div>
+            <p class="text-[11px] text-[#57534E] mt-1">Cooking in a shared flat is social—bland food gets roasted.</p>
+          </div>
+          <div class="bg-[#9E1B1B] text-white p-3.5 rounded-xl shadow-sm">
+            <div class="font-mono text-[11px] font-bold text-[#F59E0B] mb-1">06 · MANTRA WIN</div>
+            <div class="text-xs font-bold">One dish-named pouch</div>
+            <p class="text-[11px] text-white/85 mt-1">Turns raw eggs or paneer into a dish worth sharing.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opportunity Highlight -->
+      <div class="bg-[#141210] text-white rounded-2xl p-5 border-l-4 border-[#E85D04] shadow-md">
+        <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E85D04] font-bold mb-1">The Category White Space</div>
+        <p class="text-[16px] font-bold leading-snug text-[#FAF6F0]">
+          &#34;This customer doesn&#39;t have a masala brand loyalty problem. <span class="text-[#F59E0B]">He has never entered the category as an independent buyer.</span>&#34;
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="flex items-center justify-between text-[11px] text-[#78716C] border-t border-[#E7E0D6] pt-3">
+    <span>Target Segment: Urban 18–30 Independent Cooks (Tier 1 &amp; Tier 2 Cities)</span>
+    <span class="font-mono font-bold text-[#1C1917]">03 / 12</span>
+  </footer>
+
+
+</body></html>

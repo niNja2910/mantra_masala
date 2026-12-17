@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>Slide 08 — Distribution &amp; Retention Flywheel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF6F0; color: #1C1917; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes fadeUp { from { transform: translateY(10px); } to { transform: translateY(0); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    header { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    main > div:nth-child(1) { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+    main > div:nth-child(2) { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
+    svg circle[stroke="#E85D04"] { transform-origin: 230px 200px; animation: spinSlow 28s linear infinite; }
+  </style>
+</head>
+<body class="w-[1280px] h-[720px] overflow-hidden relative bg-[#FAF6F0] flex flex-col justify-between p-11 select-none">
+  <!-- Header -->
+  <header class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-2.5 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">08 · Distribution &amp; Retention Flywheel</span>
+        <span class="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">Habit &amp; Ecosystem Loop</span>
+      </div>
+      <h1 class="font-display text-[34px] leading-[1.08] font-extrabold text-[#1C1917] tracking-tight">
+        One Trial. One Good Dinner. <span class="text-[#9E1B1B]">A Flat Full of Repeat Customers.</span>
+      </h1>
+    </div>
+    <div class="text-right font-mono text-xs text-[#78716C]">MANTRA MASALA</div>
+  </header>
+
+  <!-- Main Grid -->
+  <main class="grid grid-cols-12 gap-6 my-auto">
+    <!-- Left: Circular 8-Step Flywheel -->
+    <div class="col-span-6 bg-white rounded-2xl p-5 border border-[#E7E0D6] shadow-sm flex flex-col items-center justify-center relative">
+      <div class="font-mono text-[10px] uppercase tracking-widest text-[#9E1B1B] font-bold mb-2">The Repeat-Habit Flywheel</div>
+      <svg viewBox="0 0 460 400" class="w-full h-[380px]">
+        <!-- Outer dashed ring -->
+        <circle cx="230" cy="200" r="142" fill="none" stroke="#E85D04" stroke-width="2.5" stroke-dasharray="8 6" />
+        <!-- Center Hub -->
+        <circle cx="230" cy="200" r="56" fill="#141210" />
+        <text x="230" y="195" text-anchor="middle" class="font-display text-[13px] font-extrabold fill-[#F59E0B]">HABIT</text>
+        <text x="230" y="212" text-anchor="middle" class="font-display text-[13px] font-extrabold fill-white">FLYWHEEL</text>
+
+        <!-- 8 Nodes around circle -->
+        <!-- 1. Top: Quick-Commerce Discovery -->
+        <rect x="150" y="24" width="160" height="36" rx="8" fill="#9E1B1B" />
+        <text x="230" y="46" text-anchor="middle" class="text-[11px] font-bold fill-white">1. Q-Comm Discovery</text>
+
+        <!-- 2. Top-Right: ₹49 Trial Purchase -->
+        <rect x="305" y="72" width="142" height="36" rx="8" fill="#FAF6F0" stroke="#E85D04" stroke-width="1.5" />
+        <text x="376" y="94" text-anchor="middle" class="text-[11px] font-bold fill-[#1C1917]">2. ₹49 Trial Purchase</text>
+
+        <!-- 3. Right: Easy First Cook -->
+        <rect x="320" y="182" width="134" height="36" rx="8" fill="#FAF6F0" stroke="#E85D04" stroke-width="1.5" />
+        <text x="387" y="204" text-anchor="middle" class="text-[11px] font-bold fill-[#1C1917]">3. Easy First Cook</text>
+
+        <!-- 4. Bottom-Right: Flatmate Recommendation -->
+        <rect x="295" y="290" width="156" height="36" rx="8" fill="#FAF6F0" stroke="#E85D04" stroke-width="1.5" />
+        <text x="373" y="312" text-anchor="middle" class="text-[11px] font-bold fill-[#1C1917]">4. Flatmate Referral</text>
+
+        <!-- 5. Bottom: Shared Flat Box -->
+        <rect x="150" y="340" width="160" height="36" rx="8" fill="#E85D04" />
+        <text x="230" y="362" text-anchor="middle" class="text-[11px] font-bold fill-white">5. Shared Flat Box (₹199)</text>
+
+        <!-- 6. Bottom-Left: Repeat Purchase -->
+        <rect x="10" y="290" width="148" height="36" rx="8" fill="#FAF6F0" stroke="#9E1B1B" stroke-width="1.5" />
+        <text x="84" y="312" text-anchor="middle" class="text-[11px] font-bold fill-[#1C1917]">6. Repeat Purchase</text>
+
+        <!-- 7. Left: User-Generated Content -->
+        <rect x="6" y="182" width="138" height="36" rx="8" fill="#FAF6F0" stroke="#9E1B1B" stroke-width="1.5" />
+        <text x="75" y="204" text-anchor="middle" class="text-[11px] font-bold fill-[#1C1917]">7. Dish UGC Shares</text>
+
+        <!-- 8. Top-Left: New Customer Discovery -->
+        <rect x="12" y="72" width="148" height="36" rx="8" fill="#FAF6F0" stroke="#9E1B1B" stroke-width="1.5" />
+        <text x="86" y="94" text-anchor="middle" class="text-[11px] font-bold fill-[#1C1917]">8. New User Discovery</text>
+      </svg>
+    </div>
+
+    <!-- Right: Channels, Retention & Ecosystem Synergy -->
+    <div class="col-span-6 flex flex-col gap-3.5 justify-between">
+      <!-- 2 Channels -->
+      <div class="grid grid-cols-2 gap-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-[#E7E0D6] shadow-sm">
+          <div class="font-mono text-[10px] font-bold text-[#E85D04] uppercase mb-1">Channel 1</div>
+          <div class="text-sm font-extrabold text-[#1C1917] mb-2">Quick Commerce</div>
+          <ul class="text-[11.5px] text-[#57534E] space-y-1.5">
+            <li>• Ingredient-search ads</li>
+            <li>• Complementary basket placement</li>
+            <li>• 8 PM–Midnight targeting</li>
+            <li>• Trial-to-Box conversion</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-[#E7E0D6] shadow-sm">
+          <div class="font-mono text-[10px] font-bold text-[#9E1B1B] uppercase mb-1">Channel 2</div>
+          <div class="text-sm font-extrabold text-[#1C1917] mb-2">Campus &amp; Night Canteens</div>
+          <ul class="text-[11.5px] text-[#57534E] space-y-1.5">
+            <li>• Student &amp; young-pro sampling</li>
+            <li>• Live prep demonstrations</li>
+            <li>• Paid ₹49 trial purchases</li>
+            <li>• Organic flatmate referrals</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Retention Mechanisms -->
+      <div class="bg-white rounded-2xl p-4 border border-[#E7E0D6] shadow-sm">
+        <div class="font-mono text-[10px] font-bold text-[#1C1917] uppercase mb-2">Built-In Retention Mechanisms</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-xs font-semibold">QR Recipe Links</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-xs font-semibold">15-Pouch Monthly Flat Box</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-xs font-semibold">Split-the-Bill Card</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-xs font-semibold">Opt-In Reminders</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-xs font-semibold">Shareable Dish Photos &amp; Family Feedback</span>
+        </div>
+      </div>
+
+      <!-- Emami Ecosystem Synergy -->
+      <div class="bg-[#141210] text-white rounded-2xl p-4 border-l-4 border-[#F59E0B]">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#F59E0B] font-bold mb-1">Emami Ecosystem Synergy</div>
+        <p class="text-xs text-[#FAF6F0]/90 leading-relaxed">
+          Test a targeted promotional insert inside <span class="font-bold text-white">The Man Company</span> D2C parcels (overlapping urban young-male demographic), structured strictly on <span class="font-bold text-[#F59E0B]">arm's-length commercial terms</span>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="flex items-center justify-between text-[11px] text-[#78716C] border-t border-[#E7E0D6] pt-3">
+    <span>Goal: Compound repeat-purchase habit rather than relying on one-time trial spikes.</span>
+    <span class="font-mono font-bold text-[#1C1917]">08 / 12</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>Slide 02 — The Market Paradox</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF6F0; color: #1C1917; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes fadeUp { from { transform: translateY(10px); } to { transform: translateY(0); } }
+    @keyframes drawRing1 { from { stroke-dashoffset: 251.2; } to { stroke-dashoffset: 223.3; } }
+    @keyframes drawRing2 { from { stroke-dashoffset: 251.2; } to { stroke-dashoffset: 240.1; } }
+    header { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    main > div:nth-child(1) { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+    main > div:nth-child(2) { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+    circle[stroke="#E85D04"] { animation: drawRing1 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+    circle[stroke="#9E1B1B"] { animation: drawRing2 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; }
+  </style>
+</head>
+<body class="w-[1280px] h-[720px] overflow-hidden relative bg-[#FAF6F0] flex flex-col justify-between p-11 select-none">
+  <!-- Header -->
+  <header class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">02 · The Market Paradox</span>
+        <span class="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">Category Diagnosis</span>
+      </div>
+      <h1 class="font-display text-[36px] leading-[1.08] font-extrabold text-[#1C1917] tracking-tight">
+        India Doesn't Need Another Masala Brand. <span class="text-[#9E1B1B]">Or Does It?</span>
+      </h1>
+    </div>
+    <div class="text-right font-mono text-xs text-[#78716C]">MANTRA MASALA</div>
+  </header>
+
+  <!-- Main Grid -->
+  <main class="grid grid-cols-12 gap-7 my-auto">
+    <!-- Left Column: Saturated Household Battlefield -->
+    <div class="col-span-7 bg-white rounded-2xl p-6 border border-[#E7E0D6] shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#9E1B1B]">The Crowded Household Battlefield</h2>
+          <span class="px-2.5 py-1 rounded-full bg-[#FEF2F2] text-[#9E1B1B] font-mono text-[10px] font-bold">HIGH SWITCHING COST</span>
+        </div>
+
+        <!-- 7 Established Competitors -->
+        <div class="grid grid-cols-4 gap-2.5 mb-5">
+          <div class="py-2.5 px-3 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-center font-extrabold text-sm text-[#1C1917]">MDH</div>
+          <div class="py-2.5 px-3 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-center font-extrabold text-sm text-[#1C1917]">Everest</div>
+          <div class="py-2.5 px-3 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-center font-extrabold text-sm text-[#1C1917]">Badshah</div>
+          <div class="py-2.5 px-3 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-center font-extrabold text-sm text-[#1C1917]">Catch</div>
+          <div class="py-2.5 px-3 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-center font-extrabold text-sm text-[#1C1917]">Tata Sampann</div>
+          <div class="py-2.5 px-3 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-center font-extrabold text-sm text-[#1C1917]">ITC</div>
+          <div class="py-2.5 px-3 rounded-lg bg-[#FAF6F0] border border-[#E7E0D6] text-center font-extrabold text-sm text-[#1C1917]">Zoff</div>
+          <div class="py-2.5 px-3 rounded-lg bg-[#9E1B1B]/10 border border-[#9E1B1B]/30 text-center font-bold text-xs text-[#9E1B1B] flex items-center justify-center">+ Regional Brands</div>
+        </div>
+
+        <!-- 4 Structural Barriers -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#9E1B1B]">
+            <div class="text-xs font-bold text-[#1C1917]">Inherited Trust</div>
+            <p class="text-[12px] text-[#57534E] mt-0.5 leading-snug">Established households already rely on trusted legacy brands.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#E85D04]">
+            <div class="text-xs font-bold text-[#1C1917]">Regional Palates</div>
+            <p class="text-[12px] text-[#57534E] mt-0.5 leading-snug">Deeply rooted regional tastes and family preferences dictate buys.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#EAB308]">
+            <div class="text-xs font-bold text-[#1C1917]">Habitual, Not Experimental</div>
+            <p class="text-[12px] text-[#57534E] mt-0.5 leading-snug">Masala is a repeat grocery habit, rarely an impulse switch.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF6F0] border-l-4 border-[#1C1917]">
+            <div class="text-xs font-bold text-[#1C1917]">Same Battleground</div>
+            <p class="text-[12px] text-[#57534E] mt-0.5 leading-snug">Incumbents fight on familiarity, purity, taste, and distribution.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-[#E7E0D6] flex items-center justify-between text-xs text-[#57534E]">
+        <span>Result: Convincing a household to abandon its trusted masala is slow &amp; expensive.</span>
+      </div>
+    </div>
+
+    <!-- Right Column: MM1 Survey Evidence & Key Insight -->
+    <div class="col-span-5 flex flex-col gap-5">
+      <!-- MM1 Survey Card -->
+      <div class="bg-white rounded-2xl p-6 border border-[#E7E0D6] shadow-sm flex-1">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#1C1917]">Earlier MM1 Group Survey</h2>
+          <span class="px-2 py-0.5 rounded bg-[#E85D04]/15 text-[#E85D04] font-mono text-[11px] font-bold">n = 90</span>
+        </div>
+        <p class="font-mono text-[10px] text-[#78716C] mb-5">Primary group survey findings — NOT national market statistics</p>
+
+        <!-- Visual Metric Bars / Donuts -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6] text-center">
+            <svg class="w-24 h-24 mx-auto" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#E7E0D6" stroke-width="10" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#E85D04" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="223.3" stroke-linecap="round" transform="rotate(-90 50 50)" />
+              <text x="50" y="55" text-anchor="middle" class="font-display font-extrabold text-[19px] fill-[#1C1917]">11.1%</text>
+            </svg>
+            <div class="mt-2 text-xs font-bold text-[#1C1917]">Tried Mantra Masala</div>
+            <div class="text-[11px] text-[#78716C]">10 of 90 respondents</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6] text-center">
+            <svg class="w-24 h-24 mx-auto" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#E7E0D6" stroke-width="10" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#9E1B1B" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="240.1" stroke-linecap="round" transform="rotate(-90 50 50)" />
+              <text x="50" y="55" text-anchor="middle" class="font-display font-extrabold text-[19px] fill-[#9E1B1B]">4.4%</text>
+            </svg>
+            <div class="mt-2 text-xs font-bold text-[#1C1917]">Main Household Brand</div>
+            <div class="text-[11px] text-[#78716C]">4 of 90 respondents</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategic Insight Box -->
+      <div class="bg-[#141210] text-white rounded-2xl p-6 shadow-lg border-l-4 border-[#F59E0B]">
+        <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F59E0B] font-bold mb-2">The Strategic Unlock</div>
+        <p class="text-[17px] font-bold leading-snug text-[#FAF6F0]">
+          "We are not trying to replace someone's mother's masala. We are trying to become the <span class="text-[#F59E0B]">first masala someone buys for themselves</span>."
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="flex items-center justify-between text-[11px] text-[#78716C] border-t border-[#E7E0D6] pt-3">
+    <span>Source: MM1 Group Primary Survey (n = 90) &amp; Competitive Category Mapping</span>
+    <span class="font-mono font-bold text-[#1C1917]">02 / 12</span>
+  </footer>
+</body>
+</html>

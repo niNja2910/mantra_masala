@@ -1,0 +1,6 @@
+{
+  "name": "Mantra Masala — Selling the Unsellable",
+  "description": "Interactive 12-slide brand strategy and investor pitch deck for Mantra Masala's dish-led, single-cook spice pouch launch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

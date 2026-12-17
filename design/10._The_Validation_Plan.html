@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>Slide 10 — The Validation Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF6F0; color: #1C1917; }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes fadeUp { from { transform: translateY(10px); } to { transform: translateY(0); } }
+    header { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    section > div:nth-child(1) { animation: fadeUp 0.45s ease-out 0.1s both; }
+    section > div:nth-child(2) { animation: fadeUp 0.45s ease-out 0.17s both; }
+    section > div:nth-child(3) { animation: fadeUp 0.45s ease-out 0.24s both; }
+    section > div:nth-child(4) { animation: fadeUp 0.45s ease-out 0.31s both; }
+    section > div:nth-child(5) { animation: fadeUp 0.45s ease-out 0.38s both; }
+    section > div:nth-child(6) { animation: fadeUp 0.45s ease-out 0.45s both; }
+    main > div:nth-child(1) { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+    main > div:nth-child(2) { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+  </style>
+</head>
+<body class="w-[1280px] h-[720px] overflow-hidden relative bg-[#FAF6F0] flex flex-col justify-between p-11 select-none">
+  <!-- Header -->
+  <header class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-2.5 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded bg-[#E85D04] text-white font-mono text-[11px] font-bold uppercase tracking-wider">10 · The Validation Plan</span>
+        <span class="px-2.5 py-0.5 rounded bg-[#FFF7ED] border border-[#FED7AA] text-[#E85D04] font-mono text-[10px] font-bold uppercase">Research Designed · Fieldwork &amp; Results Pending</span>
+      </div>
+      <h1 class="font-display text-[34px] leading-[1.08] font-extrabold text-[#1C1917] tracking-tight">
+        We Don't Ask Whether People Like It. <span class="text-[#9E1B1B]">We Test Whether They Buy It.</span>
+      </h1>
+    </div>
+    <div class="text-right font-mono text-xs text-[#78716C]">MANTRA MASALA</div>
+  </header>
+
+  <!-- Stage-Gate Pipeline -->
+  <section class="grid grid-cols-6 gap-2.5">
+    <div class="p-3 rounded-xl bg-white border border-[#E7E0D6] text-center">
+      <div class="font-mono text-[10px] font-bold text-[#E85D04]">GATE 01</div>
+      <div class="text-xs font-extrabold mt-0.5">RESEARCH</div>
+    </div>
+    <div class="p-3 rounded-xl bg-white border border-[#E7E0D6] text-center">
+      <div class="font-mono text-[10px] font-bold text-[#E85D04]">GATE 02</div>
+      <div class="text-xs font-extrabold mt-0.5">PROTOTYPE</div>
+    </div>
+    <div class="p-3 rounded-xl bg-white border border-[#E7E0D6] text-center">
+      <div class="font-mono text-[10px] font-bold text-[#E85D04]">GATE 03</div>
+      <div class="text-xs font-extrabold mt-0.5">TASTE TEST</div>
+    </div>
+    <div class="p-3 rounded-xl bg-white border border-[#E7E0D6] text-center">
+      <div class="font-mono text-[10px] font-bold text-[#9E1B1B]">GATE 04</div>
+      <div class="text-xs font-extrabold mt-0.5">PAID TRIAL</div>
+    </div>
+    <div class="p-3 rounded-xl bg-white border border-[#E7E0D6] text-center">
+      <div class="font-mono text-[10px] font-bold text-[#9E1B1B]">GATE 05</div>
+      <div class="text-xs font-extrabold mt-0.5">RETENTION TEST</div>
+    </div>
+    <div class="p-3 rounded-xl bg-[#141210] text-white text-center">
+      <div class="font-mono text-[10px] font-bold text-[#F59E0B]">GATE 06</div>
+      <div class="text-xs font-extrabold mt-0.5">SCALE / STOP</div>
+    </div>
+  </section>
+
+  <!-- Main Grid: Research Table + Thresholds -->
+  <main class="grid grid-cols-12 gap-6 my-auto">
+    <!-- Research Table -->
+    <div class="col-span-8 bg-white rounded-2xl p-5 border border-[#E7E0D6] shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">Proposed Primary Research Plan</h2>
+        <span class="font-mono text-[10px] text-[#78716C]">NO FABRICATED OUTCOMES</span>
+      </div>
+      <table class="w-full text-xs">
+        <thead>
+          <tr class="border-b border-[#E7E0D6] text-[#78716C] font-mono text-[10px] uppercase">
+            <th class="text-left py-2">Research Activity</th>
+            <th class="text-left py-2">Sample Size</th>
+            <th class="text-left py-2">Predefined Success Criterion</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#F0EAE1]">
+          <tr>
+            <td class="py-3 font-bold text-[#1C1917]">Qualitative Interviews</td>
+            <td class="py-3 font-mono text-[#E85D04] font-bold">12–15 participants</td>
+            <td class="py-3 text-[#57534E]">At least 8 describe their cooking needs by dish</td>
+          </tr>
+          <tr>
+            <td class="py-3 font-bold text-[#1C1917]">Blind Taste Test</td>
+            <td class="py-3 font-mono text-[#E85D04] font-bold">30 participants</td>
+            <td class="py-3 text-[#57534E]">Mantra chosen at least as often as each competitor</td>
+          </tr>
+          <tr>
+            <td class="py-3 font-bold text-[#1C1917]">Advertisement Test</td>
+            <td class="py-3 font-mono text-[#E85D04] font-bold">60 per ad version</td>
+            <td class="py-3 text-[#57534E]">Meme ad beats plain ad by 20 percentage points</td>
+          </tr>
+          <tr>
+            <td class="py-3 font-bold text-[#1C1917]">Paid Stall Test</td>
+            <td class="py-3 font-mono text-[#9E1B1B] font-bold">100 visitors</td>
+            <td class="py-3 text-[#57534E]">At least 20% purchase at ₹49</td>
+          </tr>
+          <tr>
+            <td class="py-3 font-bold text-[#1C1917]">Day-10 Follow-Up</td>
+            <td class="py-3 font-mono text-[#9E1B1B] font-bold">All buyers</td>
+            <td class="py-3 text-[#57534E]">60% cooked at least once; 25% rebought</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Critical Thresholds + Pivot Rule -->
+    <div class="col-span-4 flex flex-col gap-3.5 justify-between">
+      <div class="bg-white rounded-2xl p-4 border border-[#E7E0D6] shadow-sm">
+        <div class="font-mono text-[10px] font-bold text-[#9E1B1B] uppercase mb-2.5">Critical Go/No-Go Thresholds</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+            <div class="font-display text-2xl font-extrabold text-[#9E1B1B]">20%</div>
+            <div class="text-[11px] font-bold text-[#1C1917]">Min Paid-Stall Conversion</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+            <div class="font-display text-2xl font-extrabold text-[#E85D04]">60%</div>
+            <div class="text-[11px] font-bold text-[#1C1917]">Min First-Cook Rate</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+            <div class="font-display text-2xl font-extrabold text-[#1C1917]">25%</div>
+            <div class="text-[11px] font-bold text-[#1C1917]">Day-10 Repurchase Target</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#FAF6F0] border border-[#E7E0D6]">
+            <div class="font-display text-2xl font-extrabold text-[#15803D]">≥20%</div>
+            <div class="text-[11px] font-bold text-[#1C1917]">30-Day Repeat Before Next Stage</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contingency / Pivot Rule -->
+      <div class="bg-[#141210] text-white rounded-2xl p-4 border-l-4 border-[#F59E0B]">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#F59E0B] font-bold mb-1">Built-In Contingency Rule</div>
+        <p class="text-xs text-[#FAF6F0]/90 leading-relaxed">
+          If blind taste testing fails, Mantra will <span class="font-bold text-white">drop aroma-superiority claims</span> and compete strictly on <span class="font-bold text-[#F59E0B]">dish-led convenience</span>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="flex items-center justify-between text-[11px] text-[#78716C] border-t border-[#E7E0D6] pt-3">
+    <span>Status: Primary research plan designed; fieldwork and validation results are pending.</span>
+    <span class="font-mono font-bold text-[#1C1917]">10 / 12</span>
+  </footer>
+</body>
+</html>
