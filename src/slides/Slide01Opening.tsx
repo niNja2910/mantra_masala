@@ -112,14 +112,14 @@ export const Slide01Opening: React.FC<Slide01OpeningProps> = ({
         </div>
       </main>
 
-      {/* Footer: Team Placeholders */}
-      <footer className="absolute bottom-0 inset-x-0 z-10 px-12 py-5 border-t border-white/10 bg-[#141210]/85 backdrop-blur-md flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#F59E0B] font-bold">
+      {/* Footer: Team Members */}
+      <footer className="absolute bottom-0 inset-x-0 z-10 px-10 py-5 border-t border-white/10 bg-[#141210]/85 backdrop-blur-md flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#F59E0B] font-bold whitespace-nowrap shrink-0">
             Presented By
           </span>
-          <span className="text-xs text-white/40">|</span>
-          <div className="flex items-center gap-2.5 text-xs text-[#FAF6F0]/80 font-medium">
+          <span className="text-xs text-white/40 shrink-0">|</span>
+          <div className="flex items-center gap-2 text-xs text-[#FAF6F0]/85 font-medium">
             {teamMembers.map((member, idx) =>
               editingIdx === idx ? (
                 <div key={idx} className="flex items-center gap-1 bg-white/10 border border-[#F59E0B] rounded px-2 py-0.5">
@@ -151,7 +151,7 @@ export const Slide01Opening: React.FC<Slide01OpeningProps> = ({
                   type="button"
                   onClick={() => startEdit(idx)}
                   title="Click to customize presenter name"
-                  className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/5 border border-white/10 hover:border-[#F59E0B]/50 hover:bg-white/10 transition-colors cursor-pointer"
+                  className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/5 border border-white/10 hover:border-[#F59E0B]/50 hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>{member}</span>
                   <Pencil className="w-2.5 h-2.5 text-white/30 group-hover:text-[#F59E0B] transition-colors" />
@@ -160,7 +160,7 @@ export const Slide01Opening: React.FC<Slide01OpeningProps> = ({
             )}
           </div>
         </div>
-        <div className="font-mono text-xs text-white/50 tabular-nums">01 / 12</div>
+        <div className="font-mono text-xs text-white/50 tabular-nums whitespace-nowrap shrink-0">01 / 12</div>
       </footer>
     </div>
   );

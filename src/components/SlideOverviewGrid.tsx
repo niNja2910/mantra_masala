@@ -40,22 +40,34 @@ export const SlideOverviewGrid: React.FC<SlideOverviewGridProps> = ({
         <div className="max-w-[1380px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {SLIDES.map((slide) => {
             const isActive = currentSlide === slide.id;
+            const handleSelect = () => {
+              onSelectSlide(slide.id);
+              onClose();
+            };
             return (
-              <button
+              <div
                 key={slide.id}
-                type="button"
-                onClick={() => {
-                  onSelectSlide(slide.id);
-                  onClose();
+                role="button"
+                tabIndex={0}
+                aria-label={`Jump to Slide ${slide.code}: ${slide.title}`}
+                onClick={handleSelect}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleSelect();
+                  }
                 }}
-                className={`group text-left rounded-xl overflow-hidden border transition-all cursor-pointer bg-[#141210] ${
+                className={`group text-left rounded-xl overflow-hidden border transition-all cursor-pointer bg-[#141210] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] ${
                   isActive
                     ? 'border-[#F59E0B] ring-2 ring-[#F59E0B]/40'
                     : 'border-white/10 hover:border-[#E85D04]/70'
                 }`}
               >
                 {/* Live scaled miniature preview of the 1280x720 slide */}
-                <div className="relative w-full aspect-video overflow-hidden bg-[#141210]">
+                <div
+                  className="relative w-full aspect-video overflow-hidden bg-[#141210]"
+                  aria-hidden="true"
+                >
                   <div
                     className="pointer-events-none origin-top-left"
                     style={{
@@ -85,7 +97,7 @@ export const SlideOverviewGrid: React.FC<SlideOverviewGridProps> = ({
                     <div className="text-[11px] text-white/50 truncate">{slide.subtitle}</div>
                   </div>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>

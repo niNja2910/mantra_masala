@@ -27,14 +27,15 @@ import { Slide11InvestmentThesis } from './slides/Slide11InvestmentThesis';
 import { Slide12Closing } from './slides/Slide12Closing';
 
 const DEFAULT_TEAM_MEMBERS = [
-  '[Group Member 1]',
-  '[Group Member 2]',
-  '[Group Member 3]',
-  '[Group Member 4]',
-  '[Group Member 5]',
+  'Keshav Sahu',
+  'Ninad Deshpande',
+  'Rahul Sinha',
+  'Ritika Gupta',
+  'Shambhavi Gupta',
+  'Yashwant Kumar',
 ];
 
-const TEAM_STORAGE_KEY = 'mantra_masala_team_members_v1';
+const TEAM_STORAGE_KEY = 'mantra_masala_team_members_v2';
 const AUTOPLAY_INTERVAL_MS = 8500;
 
 type TransitionDirection = 'next' | 'prev' | 'jump';
@@ -54,7 +55,7 @@ export default function App() {
       const saved = localStorage.getItem(TEAM_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === 5) return parsed;
+        if (Array.isArray(parsed) && parsed.length === DEFAULT_TEAM_MEMBERS.length) return parsed;
       }
     } catch {
       // Ignore storage errors
