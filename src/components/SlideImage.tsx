@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Utensils } from 'lucide-react';
 
 interface SlideImageProps {
@@ -15,6 +15,10 @@ export const SlideImage: React.FC<SlideImageProps> = ({
   fallbackLabel,
 }) => {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (failed) {
     return (
@@ -35,7 +39,7 @@ export const SlideImage: React.FC<SlideImageProps> = ({
     <img
       src={src}
       alt={alt}
-      referrerPolicy="no-referrer"
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />

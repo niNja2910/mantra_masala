@@ -58,7 +58,7 @@ export const Slide10ValidationPlan: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="px-2.5 py-0.5 rounded bg-[#E85D04] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              10 · The Validation Plan
+              09 · The Validation Plan
             </span>
             <span className="px-2.5 py-0.5 rounded bg-[#FFF7ED] border border-[#FED7AA] text-[#E85D04] font-mono text-[10px] font-bold uppercase">
               Research Designed · Fieldwork &amp; Results Pending
@@ -203,7 +203,7 @@ export const Slide10ValidationPlan: React.FC = () => {
         <span>
           Status: Primary research plan designed; fieldwork and validation results are pending.
         </span>
-        <span className="font-mono font-bold text-[#1C1917] tabular-nums">10 / 12</span>
+        <span className="font-mono font-bold text-[#1C1917] tabular-nums">09 / 11</span>
       </footer>
     </div>
   );

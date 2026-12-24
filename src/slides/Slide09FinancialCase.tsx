@@ -24,7 +24,7 @@ export const Slide09FinancialCase: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-1">
             <span className="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              09 · The Financial Case
+              08 · The Financial Case
             </span>
             <span className="px-2.5 py-0.5 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#9E1B1B] font-mono text-[10px] font-bold uppercase">
               Modelled Pilot Assumptions · Not Actuals
@@ -355,7 +355,7 @@ export const Slide09FinancialCase: React.FC = () => {
           hypothesis — not actual sales or validated performance. 1-yr customer value is before
           repeat marketing &amp; fixed overheads; base-case LTV/CAC is 1.6x.
         </span>
-        <span className="font-mono font-bold text-white ml-4 tabular-nums">09 / 12</span>
+        <span className="font-mono font-bold text-white ml-4 tabular-nums">08 / 11</span>
       </footer>
 
       {/* Interactive Financial Sensitivity Modal */}

@@ -1,3 +1,10 @@
+import heroSplitMasalaImg from '../assets/images/hero_split_masala_1798045526189.jpg';
+import pouchLineup5Img from '../assets/images/mantra_pouch_lineup_1798045873434.jpg';
+import personaGurugramCookImg from '../assets/images/persona_gurugram_cook_1798045528153.jpg';
+import campaignPodcastFrameImg from '../assets/images/campaign_podcast_frame_1798045528040.jpg';
+import campaignCourtroomFrameImg from '../assets/images/mantra_courtroom_clean_1798045890980.jpg';
+import campaignReceiptFrameImg from '../assets/images/mantra_receipt_scene_1798045874396.jpg';
+
 export interface SlideMeta {
   id: number;
   code: string;
@@ -8,20 +15,13 @@ export interface SlideMeta {
 }
 
 export const SLIDE_IMAGES = {
-  heroSplitMasala:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDRzYFCfwo71rQZhfBzDUNpGoWuBCuN3BKed6OGzr5i_EInfo14U4ToNS4NZQwUWxCqpsnZHeg9tjeb7lv2MIOgFzUdXcGCXIKz0Qwo1ZD259XKrQwFPrNMpuI1spy26SYbKDD3D8zj4FxomSZnhRbhfqpKvetNIiSjuOc0DrZXyfWjcnjByIgiA0uOBGfPCBapKwNZW2WrGMl90E_h68coP778G9_vvz3MOlWmgP3gHhkCDA10NzQl4pEMCg',
-  pouchLineup5:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA7myQMNF-zt3lhDhIYnYwbERjqaDO2K_tvuzZ1-aJawtGZEw0LehyKmN8Q9VaeIAQVU09KNbje2yLgbVC3BlejO2f5O7jvZ1PshCwm382bhcXbykZX0ILE2ZkqFT3jVSIyAc1VWCeL9EZf79wlJoNOjBQgvtLoW3B1dKInmzRulzX4UshtJVWTrmfgPJeJc8pwh5cleLJZvZNidR-udbYRjjJBL5DfxAAH2kk_TrnhHfnpdMw-R90brQ',
-  personaGurugramCook:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBeAcqhtswnd5QZ6CLnzKs3lBoWueXZlX7k18gNQH4T61ByOQeUVRcUn5m7_9O2MetLHX311Y1fsuMkXloGJc1hDtEKptHyz5bW2yNqYp69wBGITjzLMTcAPN5fGe6LrR7FRSYYpjIY32mcZ6aAth5yzuaNVrmimOFw6OopjFc_ua9pyS2y4L2axTDy2egd9vAR4U_ZhZh5JyeEJ14x_DRb8K0aK1HacOKqUNF3ToD2vqQ2Byhb_j_4rbKcbmbrLHI',
-  campaignPodcastFrame:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDN5Kd5-x2WqqV_OvRoDtN7rjJ0NfQ5fyVMdyCbitwb9JLgsuvDKtEgDACFV7XfRD_3ajFuSdU-akxBj6uEbbrnM89xUaL92KNECUD5zZn1FDg7m8w_pxmYTQjF_ia-RA_O5VeNKh5DGtkH0Ys5xnqJWm-TvFaCYWKwsQBTe1mVB2EZjaoYnI5MB6EKGN74FZ_qwlg6qrj6lCvm5cwFMNnRceOI1_Rm6bK-NjyQFYBiP-GfIByKXN1BOKfTwKULVbfo',
-  campaignCourtroomFrame:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAzDUT8UmhedntlUg2m44e7OQKbCGQkbJUoep9Ijc_-7T1fdPVtfNvIXS6gZl63S6wIkCrbCx4XDDuuBY2LMOq2ff6j2Qmcz4AVG53-St4KcXrHY4Ce0lGQG9guZCN62_A4P7GoFXa_etRLtMMLqXCD8k-08dG2J3y8li1NlkeCB5xK8b6CKE7lck_FZwYNSiN1G1zHbD7zNsBlPEXnEDTYpHLty-wLhwBIoi3q0lAGAnXbSgFKbNrLmuZQoGtbNHotCJI',
-  campaignReceiptFrame:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAuyzpK4dE-9x3EWezJCMGYFEJFPARtnw7ztP1SZYgnzNgLGAc_y8MvEocxjDYYyBo1y2rhWafdFhqhXtq7_5Add3SLRoh-_c2m2Dft1YhZTGJEtMwO36y67iK2GBl0n7Qh3XNitjzm-l5DOocSmJJdGXnvVFdV3dztKRfFek4chafB_LqXX9QiINIRhSaN6Gxnubz_XVrr7lyVKqr2epGZ8Q3LmqYWr1Ou1P07tpV1o7IJrcXnyH8zXSW7B_ehhAxf',
-  closingFeastSpread:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCSVZTKD_pNmHrRSs7-gB9_ZsFgQx1LMpoH2LIXf55uoXiRoW5ltl7zhNxbFNy7xPnp4tnBvD7vngOF7TsWxPtVWXiwvC_F2zdtZH4tkGUpUl-cQUOaXCZFsyr_eDksxcNdGBneCq3ORnbmsFjqMl62XIMpUi0lnZQlQtyrSYBsgz1hkMpuUkHsJwe2ApBc1m-dg4hJVyJS57iWm2wTxB07_Se_lyEJXn1eSTHmjiH6Ij-jinxth__UXGD7liqxoQ',
+  heroSplitMasala: heroSplitMasalaImg,
+  pouchLineup5: pouchLineup5Img,
+  personaGurugramCook: personaGurugramCookImg,
+  campaignPodcastFrame: campaignPodcastFrameImg,
+  campaignCourtroomFrame: campaignCourtroomFrameImg,
+  campaignReceiptFrame: campaignReceiptFrameImg,
+  closingFeastSpread: heroSplitMasalaImg,
 } as const;
 
 export const SLIDES: SlideMeta[] = [
@@ -37,15 +37,6 @@ export const SLIDES: SlideMeta[] = [
   {
     id: 2,
     code: '02',
-    title: 'The Market Paradox',
-    subtitle: 'Category Diagnosis',
-    theme: 'cream',
-    speakerNotes:
-      'Walk through the 7 entrenched incumbents and 4 structural barriers. Highlight our primary MM1 survey (n=90): 11.1% tried Mantra, only 4.4% use it as their main brand. We do not replace mothers’ masala—we capture the first independent purchase.',
-  },
-  {
-    id: 3,
-    code: '03',
     title: 'The Untapped Customer',
     subtitle: 'First-Time Independent Cook',
     theme: 'ivory',
@@ -53,8 +44,8 @@ export const SLIDES: SlideMeta[] = [
       'Introduce the 23-year-old first-job professional in Gurugram living in a shared flat or PG. At 10 PM on a Tuesday, he already has eggs and paneer, opens Q-comm, faces spice confusion, and worries about flatmate banter.',
   },
   {
-    id: 4,
-    code: '04',
+    id: 3,
+    code: '03',
     title: 'Product Innovation: Dish Pouches',
     subtitle: 'Proposed Prototype Concepts',
     theme: 'dark',
@@ -62,8 +53,8 @@ export const SLIDES: SlideMeta[] = [
       'Click any pouch to show the 60-second recipe modal. Notice each SKU is named by the dish and social cue ("ANDA, BHAI", "PANEER, BHAI"), priced at ₹49 Trial (3 pouches) and ₹199 Monthly Flat Box (15 pouches).',
   },
   {
-    id: 5,
-    code: '05',
+    id: 4,
+    code: '04',
     title: 'Strategic Breakthrough',
     subtitle: 'Blue Ocean Repositioning',
     theme: 'cream',
@@ -71,8 +62,8 @@ export const SLIDES: SlideMeta[] = [
       'Contrast the old model (100g pack, cryogenic grinding claims) with the dish-led model. Show the ERRC grid and qualitative perceptual map where Mantra owns the top-right Dish-Led + Easy quadrant.',
   },
   {
-    id: 6,
-    code: '06',
+    id: 5,
+    code: '05',
     title: 'The Marketing Engine',
     subtitle: 'Go-To-Market & Behavioral Triggering',
     theme: 'ivory',
@@ -80,8 +71,8 @@ export const SLIDES: SlideMeta[] = [
       'Explain the 4Ps and 5-step funnel peaking between 8 PM and midnight on Q-comm. Ground the system in the Fogg Behavior Model: Motivation (late-night hunger + memes) × Ability (1 pouch, 4 steps) × Prompt (basket pairing).',
   },
   {
-    id: 7,
-    code: '07',
+    id: 6,
+    code: '06',
     title: 'Viral Campaign: Swaad Follows',
     subtitle: '"SWAD FOLLOWS MY BROTHER"',
     theme: 'dark',
@@ -89,8 +80,8 @@ export const SLIDES: SlideMeta[] = [
       'Walk through the 3 meme-native concepts (click any card to inspect the storyboard script). Emphasize the execution guardrail: launch after the 2027 UP election and deploy an original Mantra character unless Ravi Kishan is contracted.',
   },
   {
-    id: 8,
-    code: '08',
+    id: 7,
+    code: '07',
     title: 'Distribution & Retention Flywheel',
     subtitle: 'Habit & Ecosystem Loop',
     theme: 'cream',
@@ -98,8 +89,8 @@ export const SLIDES: SlideMeta[] = [
       'Explore the 8-step flywheel connecting Q-comm discovery and campus night canteens to flatmate referrals and the ₹199 Monthly Flat Box, plus arm’s-length parcel insert synergy with The Man Company.',
   },
   {
-    id: 9,
-    code: '09',
+    id: 8,
+    code: '08',
     title: 'The Financial Case',
     subtitle: 'Unit Economics & Pilot Model',
     theme: 'ivory',
@@ -107,8 +98,8 @@ export const SLIDES: SlideMeta[] = [
       'Walk through unit economics (₹15.60 contribution on ₹49 trial, ₹55.30 on ₹199 box), the capped ₹35L 6-month pilot budget, 1.6x base-case LTV/CAC, and the ~43,000-customer break-even point. Use the Scenario Sandbox to test sensitivities.',
   },
   {
-    id: 10,
-    code: '10',
+    id: 9,
+    code: '09',
     title: 'The Validation Plan',
     subtitle: 'Stage-Gate Research & Thresholds',
     theme: 'cream',
@@ -116,8 +107,8 @@ export const SLIDES: SlideMeta[] = [
       'Stress rigor: no fabricated outcomes. Every gate has an explicit Go/No-Go threshold (20% paid stall conversion, 60% first-cook rate, 25% Day-10 repurchase, ≥20% 30-day repeat) and a contingency rule if blind taste fails.',
   },
   {
-    id: 11,
-    code: '11',
+    id: 10,
+    code: '10',
     title: 'The Investment Thesis',
     subtitle: 'Why Back This Pilot',
     theme: 'ivory',
@@ -125,8 +116,8 @@ export const SLIDES: SlideMeta[] = [
       'Summarize the 5-point thesis and 6-month roadmap. Conclude with the management decision: we are not asking to outspend legacy brands—we are entering a segment they never designed for.',
   },
   {
-    id: 12,
-    code: '12',
+    id: 11,
+    code: '11',
     title: 'Closing: Mantra Masala',
     subtitle: 'Selling the Unsellable',
     theme: 'dark',

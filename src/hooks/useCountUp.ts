@@ -6,27 +6,13 @@ export function useCountUp(
   delayMs = 200,
   decimals = 0,
 ): string {
-  const [value, setValue] = useState<number>(() => {
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return target;
-    }
-    return 0;
-  });
+  const [value, setValue] = useState<number>(0);
 
   useEffect(() => {
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setValue(target);
-      return;
-    }
-
     let frameId = 0;
     let startTime: number | null = null;
+    setValue(0);
+
     const timeoutId = window.setTimeout(() => {
       const step = (timestamp: number) => {
         if (startTime === null) startTime = timestamp;

@@ -38,7 +38,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              05 · The Strategic Breakthrough
+              04 · The Strategic Breakthrough
             </span>
             <span className="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">
               Blue Ocean Repositioning
@@ -281,7 +281,7 @@ export const Slide05StrategicBreakthrough: React.FC = () => {
         <span>
           Perceptual map reflects strategic positioning judgement, not quantitative survey output.
         </span>
-        <span className="font-mono font-bold text-[#1C1917] tabular-nums">05 / 12</span>
+        <span className="font-mono font-bold text-[#1C1917] tabular-nums">04 / 11</span>
       </footer>
     </div>
   );

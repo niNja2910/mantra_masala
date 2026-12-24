@@ -57,7 +57,7 @@ export const Slide03UntappedCustomer: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-2">
             <span className="px-2.5 py-0.5 rounded bg-[#E85D04] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              03 · The Untapped Customer
+              02 · The Untapped Customer
             </span>
             <span className="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">
               First-Time Independent Cook
@@ -204,7 +204,7 @@ export const Slide03UntappedCustomer: React.FC = () => {
       {/* Footer */}
       <footer className="flex items-center justify-between text-[11px] text-[#78716C] border-t border-[#E7E0D6] pt-3">
         <span>Target Segment: Urban 18–30 Independent Cooks (Tier 1 &amp; Tier 2 Cities)</span>
-        <span className="font-mono font-bold text-[#1C1917] tabular-nums">03 / 12</span>
+        <span className="font-mono font-bold text-[#1C1917] tabular-nums">02 / 11</span>
       </footer>
     </div>
   );

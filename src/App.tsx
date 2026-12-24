@@ -14,7 +14,6 @@ import { SLIDES } from './data/deckData';
 import { SlideScaler } from './components/SlideScaler';
 import { SlideOverviewGrid } from './components/SlideOverviewGrid';
 import { Slide01Opening } from './slides/Slide01Opening';
-import { Slide02MarketParadox } from './slides/Slide02MarketParadox';
 import { Slide03UntappedCustomer } from './slides/Slide03UntappedCustomer';
 import { Slide04ProductInnovation } from './slides/Slide04ProductInnovation';
 import { Slide05StrategicBreakthrough } from './slides/Slide05StrategicBreakthrough';
@@ -135,7 +134,7 @@ export default function App() {
     setIsAutoPlaying(false);
     setHighlightedPouchId(pouchId);
     setTransitionDir('next');
-    setCurrentSlide(4);
+    setCurrentSlide(3);
   }, []);
 
   const toggleFullscreen = useCallback(async () => {
@@ -251,31 +250,29 @@ export default function App() {
             />
           );
         case 2:
-          return <Slide02MarketParadox />;
-        case 3:
           return <Slide03UntappedCustomer />;
-        case 4:
+        case 3:
           return (
             <Slide04ProductInnovation
               initialPouchId={highlightedPouchId}
               onClearInitialPouch={() => setHighlightedPouchId(null)}
             />
           );
-        case 5:
+        case 4:
           return <Slide05StrategicBreakthrough />;
-        case 6:
+        case 5:
           return <Slide06MarketingEngine />;
-        case 7:
+        case 6:
           return <Slide07ViralCampaign />;
-        case 8:
+        case 7:
           return <Slide08DistributionFlywheel />;
-        case 9:
+        case 8:
           return <Slide09FinancialCase />;
-        case 10:
+        case 9:
           return <Slide10ValidationPlan />;
-        case 11:
+        case 10:
           return <Slide11InvestmentThesis />;
-        case 12:
+        case 11:
           return (
             <Slide12Closing
               onJumpToSlide={(num) => navigateToSlide(num, 'jump')}
@@ -359,7 +356,7 @@ export default function App() {
           >
             {SLIDES.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.code} / 12 · {s.title}
+                {s.code} / {SLIDES.length} · {s.title}
               </option>
             ))}
           </select>

@@ -38,7 +38,7 @@ export const Slide04ProductInnovation: React.FC<Slide04ProductInnovationProps> =
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="px-2.5 py-0.5 rounded bg-[#E85D04] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              04 · The Product Innovation
+              03 · The Product Innovation
             </span>
             <span className="px-2.5 py-0.5 rounded border border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#F59E0B] font-mono text-[10px] font-bold uppercase tracking-wider">
               Proposed Prototype Concepts · Not Commercial SKUs
@@ -202,7 +202,7 @@ export const Slide04ProductInnovation: React.FC<Slide04ProductInnovationProps> =
           Note: Packaging renders and ₹49 / ₹199 SKUs are proposed product concepts, not existing
           commercial launches. Click any pouch for 60s QR recipe.
         </span>
-        <span className="font-mono font-bold text-white/80 tabular-nums">04 / 12</span>
+        <span className="font-mono font-bold text-white/80 tabular-nums">03 / 11</span>
       </footer>
 
       {/* Interactive 60s Recipe QR Modal */}

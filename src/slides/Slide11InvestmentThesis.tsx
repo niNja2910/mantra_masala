@@ -46,7 +46,7 @@ export const Slide11InvestmentThesis: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              11 · The Investment Thesis
+              10 · The Investment Thesis
             </span>
             <span className="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">
               Why Back This Pilot
@@ -156,7 +156,7 @@ export const Slide11InvestmentThesis: React.FC = () => {
             around.&rdquo;
           </p>
         </div>
-        <div className="font-mono text-xs font-bold text-white/80 shrink-0 tabular-nums">11 / 12</div>
+        <div className="font-mono text-xs font-bold text-white/80 shrink-0 tabular-nums">10 / 11</div>
       </section>
     </div>
   );

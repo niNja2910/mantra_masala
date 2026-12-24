@@ -26,7 +26,7 @@ export const Slide06MarketingEngine: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="px-2.5 py-0.5 rounded bg-[#E85D04] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              06 · The Marketing Engine
+              05 · The Marketing Engine
             </span>
             <span className="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">
               Go-To-Market &amp; Behavioral Triggering
@@ -204,7 +204,7 @@ export const Slide06MarketingEngine: React.FC = () => {
         <span>
           Acquisition, product experience, and retention operate as one integrated system.
         </span>
-        <span className="font-mono font-bold text-[#1C1917] tabular-nums">06 / 12</span>
+        <span className="font-mono font-bold text-[#1C1917] tabular-nums">05 / 11</span>
       </footer>
     </div>
   );

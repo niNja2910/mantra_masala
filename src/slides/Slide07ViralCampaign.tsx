@@ -13,7 +13,7 @@ export const Slide07ViralCampaign: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              07 · The Viral Campaign
+              06 · The Viral Campaign
             </span>
             <span className="font-mono text-[11px] text-[#F59E0B] uppercase tracking-wider font-bold">
               Campaign: &ldquo;SWAD FOLLOWS MY BROTHER&rdquo; · &ldquo;Bhai, kuch toh daal.&rdquo;
@@ -142,7 +142,7 @@ export const Slide07ViralCampaign: React.FC = () => {
       {/* Footer */}
       <footer className="flex items-center justify-between text-[11px] text-white/45 border-t border-white/10 pt-2.5 mt-1">
         <span>Creative Direction: Meme-native social video + creator/UGC amplification (click any frame for script)</span>
-        <span className="font-mono font-bold text-white/80 tabular-nums">07 / 12</span>
+        <span className="font-mono font-bold text-white/80 tabular-nums">06 / 11</span>
       </footer>
 
       {/* Storyboard Script Modal */}

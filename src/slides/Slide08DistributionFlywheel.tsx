@@ -23,7 +23,7 @@ export const Slide08DistributionFlywheel: React.FC = () => {
         <div>
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="px-2.5 py-0.5 rounded bg-[#9E1B1B] text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-              08 · Distribution &amp; Retention Flywheel
+              07 · Distribution &amp; Retention Flywheel
             </span>
             <span className="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">
               Habit &amp; Ecosystem Loop
@@ -205,7 +205,7 @@ export const Slide08DistributionFlywheel: React.FC = () => {
         <span>
           Goal: Compound repeat-purchase habit rather than relying on one-time trial spikes.
         </span>
-        <span className="font-mono font-bold text-[#1C1917] tabular-nums">08 / 12</span>
+        <span className="font-mono font-bold text-[#1C1917] tabular-nums">07 / 11</span>
       </footer>
     </div>
   );

@@ -73,7 +73,7 @@ export const Slide12Closing: React.FC<Slide12ClosingProps> = ({
           <button
             type="button"
             onClick={onOpenOverview}
-            title="View all 12 slides"
+            title="View all 11 slides"
             className="w-full text-left rounded-2xl overflow-hidden border border-[#F59E0B]/40 shadow-[0_24px_60px_rgba(0,0,0,0.8)] bg-[#1C1917] hover:border-[#F59E0B] transition-colors cursor-pointer"
           >
             <SlideImage
@@ -107,7 +107,7 @@ export const Slide12Closing: React.FC<Slide12ClosingProps> = ({
           &ldquo;We are creating a new reason for a new generation to buy masala in the first
           place.&rdquo;
         </span>
-        <span className="font-mono font-bold text-white tabular-nums">12 / 12</span>
+        <span className="font-mono font-bold text-white tabular-nums">11 / 11</span>
       </footer>
     </div>
   );

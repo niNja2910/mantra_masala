@@ -160,7 +160,7 @@ export const Slide01Opening: React.FC<Slide01OpeningProps> = ({
             )}
           </div>
         </div>
-        <div className="font-mono text-xs text-white/50 tabular-nums whitespace-nowrap shrink-0">01 / 12</div>
+        <div className="font-mono text-xs text-white/50 tabular-nums whitespace-nowrap shrink-0">01 / 11</div>
       </footer>
     </div>
   );
