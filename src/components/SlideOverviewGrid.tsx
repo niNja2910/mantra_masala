@@ -22,9 +22,6 @@ export const SlideOverviewGrid: React.FC<SlideOverviewGridProps> = ({
           <h2 className="font-display text-lg font-extrabold text-white">
             All Slides Overview
           </h2>
-          <p className="font-mono text-[11px] text-white/50">
-            Select any slide to jump directly · Press Esc or G to return
-          </p>
         </div>
         <button
           type="button"

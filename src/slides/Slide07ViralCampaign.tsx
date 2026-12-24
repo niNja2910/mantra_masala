@@ -141,7 +141,7 @@ export const Slide07ViralCampaign: React.FC = () => {
 
       {/* Footer */}
       <footer className="flex items-center justify-between text-[11px] text-white/45 border-t border-white/10 pt-2.5 mt-1">
-        <span>Creative Direction: Meme-native social video + creator/UGC amplification (click any frame for script)</span>
+        <span>Creative Direction: Meme-native social video + creator/UGC amplification</span>
         <span className="font-mono font-bold text-white/80 tabular-nums">06 / 11</span>
       </footer>
 

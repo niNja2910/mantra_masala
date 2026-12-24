@@ -42,7 +42,7 @@ export const Slide08DistributionFlywheel: React.FC = () => {
         {/* Left: Circular 8-Step Flywheel */}
         <div className="col-span-6 bg-white rounded-2xl p-5 border border-[#E7E0D6] shadow-sm flex flex-col items-center justify-center relative anim-up d3">
           <div className="font-mono text-[10px] uppercase tracking-widest text-[#9E1B1B] font-bold mb-2">
-            The Repeat-Habit Flywheel {selectedStep ? `· Step ${selectedStep.id}` : '· Click any step'}
+            The Repeat-Habit Flywheel{selectedStep ? ` · Step ${selectedStep.id}` : ''}
           </div>
           <svg viewBox="0 0 460 400" className="w-full h-[380px]">
             {/* Outer dashed ring */}

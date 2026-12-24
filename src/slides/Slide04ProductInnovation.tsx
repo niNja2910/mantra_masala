@@ -200,7 +200,7 @@ export const Slide04ProductInnovation: React.FC<Slide04ProductInnovationProps> =
       <footer className="relative z-10 flex items-center justify-between text-[11px] text-white/45 border-t border-white/10 pt-2.5 mt-2">
         <span>
           Note: Packaging renders and ₹49 / ₹199 SKUs are proposed product concepts, not existing
-          commercial launches. Click any pouch for 60s QR recipe.
+          commercial launches.
         </span>
         <span className="font-mono font-bold text-white/80 tabular-nums">03 / 11</span>
       </footer>

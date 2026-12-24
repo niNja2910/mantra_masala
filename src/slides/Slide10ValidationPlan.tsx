@@ -109,7 +109,7 @@ export const Slide10ValidationPlan: React.FC = () => {
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">
               Proposed Primary Research Plan
             </h2>
-            <span className="font-mono text-[10px] text-[#78716C]">NO FABRICATED OUTCOMES</span>
+            <span className="font-mono text-[10px] text-[#78716C]">STAGE-GATE DESIGN</span>
           </div>
           <table className="w-full text-xs">
             <thead>
