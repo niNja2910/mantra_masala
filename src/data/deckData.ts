@@ -75,7 +75,7 @@ export const SLIDES: SlideMeta[] = [
     code: '06',
     title: 'Viral Campaign: Swaad Follows',
     subtitle: '"SWAD FOLLOWS MY BROTHER"',
-    theme: 'dark',
+    theme: 'cream',
     speakerNotes:
       'Walk through the 3 meme-native concepts (click any card to inspect the storyboard script). Emphasize the execution guardrail: launch after the 2027 UP election and deploy an original Mantra character unless Ravi Kishan is contracted.',
   },

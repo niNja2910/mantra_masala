@@ -94,7 +94,7 @@ export const Slide12Closing: React.FC<Slide12ClosingProps> = ({
                 ))}
               </div>
               <div className="text-center font-mono text-[9.5px] text-white/50 mt-2 uppercase tracking-widest">
-                Proposed Dish-Led Concept Range · Emami Agrotech Ltd.
+                Proposed Dish-Led Concept Range
               </div>
             </div>
           </button>
